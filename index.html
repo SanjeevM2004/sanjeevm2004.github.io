@@ -41,6 +41,7 @@
                         <button data-page="projects" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Projects</button>
                         <button data-page="publication" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Publications</button>
                         <button data-page="education" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Education</button>
+                        <button data-page="resume" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Resume</button>
                     </div>
                 </div>
                 <div class="-mr-2 flex md:hidden">
@@ -59,6 +60,7 @@
                 <button data-page="projects" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 block w-full text-left px-3 py-2 rounded-md text-base font-medium transition-colors">Projects</button>
                 <button data-page="publication" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 block w-full text-left px-3 py-2 rounded-md text-base font-medium transition-colors">Publication</button>
                 <button data-page="education" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 block w-full text-left px-3 py-2 rounded-md text-base font-medium transition-colors">Education</button>
+                <button data-page="resume" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 block w-full text-left px-3 py-2 rounded-md text-base font-medium transition-colors">Resume</button>
             </div>
         </div>
     </nav>
@@ -426,6 +428,24 @@
                             <a href="https://github.com/SanjeevM2004/SOTTAC.git" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">Github</a>
                         </div>
                     </div>
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 md:p-8">
+                        <h3 class="text-2xl font-bold text-gray-900">BoardroomAI: Dependency-Aware Human-Steerable Multi-Agent Deliberation through Evolving Decision Graphs</h3>
+                        <p class="mt-2 text-md font-semibold text-blue-700">AI CoCreate Workshop, co-located with ECCV 2026</p>
+                        <p class="mt-1 text-sm text-gray-500 italic">Sanjeev Manivannan</p>
+                        <p class="mt-4 text-gray-600 leading-relaxed">Developed a human-steerable multi-agent deliberation framework that represents decisions as a typed, dependency-aware graph, compiles human interventions into explicit graph updates, and reactivates only the affected specialists. Across 600 synthetic decision-DAG interventions, propagation matched exhaustive impact computation while inspecting only 14.59% of nodes.</p>
+                        <div class="mt-6 flex space-x-4">
+                            <a href="https://arxiv.org/abs/2608.13046" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700">View Paper</a>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 md:p-8">
+                        <h3 class="text-2xl font-bold text-gray-900">MP-MNCA: Morphology-Prior Masked Neighbor Cross-Attention for Efficient Spatial Domain Identification</h3>
+                        <p class="mt-2 text-md font-semibold text-blue-700">ArXiv preprint; WACV 2027 Submission</p>
+                        <p class="mt-1 text-sm text-gray-500 italic">Sidharthan Sivacoumar Chitra*, Sanjeev Manivannan* (*equal contribution).</p>
+                        <p class="mt-4 text-gray-600 leading-relaxed">Developed a self-supervised masked neighbor cross-attention framework for spatial transcriptomics that preserves the full 3,000-dimensional gene representation and uses histological similarity as a continuous attention prior. Across 12 human DLPFC sections, it converged in substantially fewer epochs with the highest mean refined NMI (0.657 vs. 0.640 for STAIG) and a comparable mean peak refined ARI (0.546 vs. 0.549).</p>
+                        <div class="mt-6 flex space-x-4">
+                            <a href="https://arxiv.org/abs/2610.16212" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700">View Paper</a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -487,6 +507,21 @@
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resume Page Section -->
+        <section id="resume-page" class="page-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8">Resume</h2>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 md:p-8">
+                    <div class="flex flex-wrap gap-3">
+                        <a href="SanjeevM_ML_Engineer.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700">Open PDF</a>
+                        <a href="SanjeevM_ML_Engineer.pdf" download class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">Download</a>
+                    </div>
+                    <!-- Inline preview; mobile browsers don't reliably embed PDFs, so they get the buttons only -->
+                    <iframe src="SanjeevM_ML_Engineer.pdf#navpanes=0&amp;view=FitH" title="Sanjeev M - ML Engineer Resume" loading="lazy" class="hidden md:block w-full mt-6 border border-gray-200 rounded-md" style="height: 90vh;"></iframe>
                 </div>
             </div>
         </section>
