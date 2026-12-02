@@ -23,7 +23,7 @@
         }
         /* Publications */
         #publication-page .pub { color: #4b5563; line-height: 1.6; }
-        #publication-page .pub.split { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,6fr); gap: 2rem; align-items: start; }
+        #publication-page .pub.split { display: grid; grid-template-columns: 300px minmax(0,1fr); gap: 2rem; align-items: start; }
         #publication-page .pub h3 { font-size: 1.35rem; line-height: 1.3; font-weight: 700; color: #111827; }
         #publication-page .authors { margin-top: .5rem; color: #6b7280; }
         #publication-page .authors b { color: #111827; font-weight: 600; }
@@ -36,14 +36,11 @@
         #publication-page summary { cursor: pointer; width: max-content; }
         #publication-page pre { margin-top: .5rem; padding: .75rem .875rem; background: #f3f4f6; font-size: .8125rem; line-height: 1.5; overflow-x: auto; }
         #publication-page figure { min-width: 0; }
-        #publication-page figure + figure { margin-top: 1.125rem; }
         #publication-page .zoom { display: block; width: 100%; padding: .5rem; border: 1px solid #e5e7eb; background: #fff; cursor: zoom-in; }
         #publication-page .zoom:hover { border-color: #2563eb; }
         #publication-page .zoom img { width: 100%; height: auto; }
         #publication-page figcaption { margin-top: .5rem; font-size: .875rem; line-height: 1.45; color: #6b7280; }
-        #publication-page .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.25rem; }
-        #publication-page .pair figure + figure { margin-top: 0; }
-        #publication-page .player { margin-top: 1.25rem; border: 1px solid #e5e7eb; padding: .875rem; }
+        #publication-page .player { max-width: 720px; margin-top: 1.25rem; border: 1px solid #e5e7eb; padding: .875rem; }
         #publication-page .cols { display: grid; grid-template-columns: repeat(5,1fr); text-align: center; font-size: .875rem; margin-bottom: .375rem; }
         #publication-page .cols b { color: #1d4ed8; }
         #publication-page .frames { position: relative; padding-top: 19.65%; }
@@ -60,7 +57,6 @@
         #lightbox button { float: right; color: #2563eb; padding: .25rem .5rem; }
         @media (max-width: 767px) {
             #publication-page .pub.split { display: flex; flex-direction: column; gap: 1.125rem; align-items: stretch; }
-            #publication-page .pair { grid-template-columns: 1fr; }
             #publication-page .cols { font-size: .68rem; }
         }
     </style>
@@ -457,10 +453,6 @@
       <div class="ctl"><button class="play" type="button">Play</button></div>
     </div>
     <figcaption>Training progress on DLPFC section 151507: predictions at epochs 10, 20, 50, 100 and 200 (paper, Figure 3).</figcaption></figure>
-    <div class="pair">
-      <figure><button class="zoom" type="button"><img loading="lazy" width="1500" height="1000" src="assets/papers/mpmnca-architecture.webp" alt="MP-MNCA architecture diagram"></button><figcaption>Architecture.</figcaption></figure>
-      <figure><button class="zoom" type="button"><img loading="lazy" width="1500" height="930" src="assets/papers/mpmnca-convergence.webp" alt="Mean refined ARI over 200 epochs for four methods"></button><figcaption>Mean refined ARI over 12 sections, ±1 standard deviation.</figcaption></figure>
-    </div>
     <div class="acts"><a href="https://arxiv.org/abs/2610.16212" target="_blank" rel="noopener">arXiv</a><a href="https://arxiv.org/pdf/2610.16212" target="_blank" rel="noopener">PDF</a></div>
     <details><summary>BibTeX</summary><pre>@article{chitra2026mpmnca,
   title   = {MP-MNCA: Morphology-Prior Masked Neighbor Cross-Attention for Efficient Spatial Domain Identification},
@@ -472,7 +464,6 @@
   <article class="bg-white rounded-xl shadow-md p-6 md:p-8 pub split" id="boardroom">
     <div>
       <figure><button class="zoom" type="button"><img loading="lazy" width="1500" height="1000" src="assets/papers/boardroom-overview.webp" alt="BoardroomAI overview diagram"></button><figcaption>Confirmed human edits propagate through dependencies and reactivate only the relevant specialists.</figcaption></figure>
-      <figure><button class="zoom" type="button"><img loading="lazy" width="1500" height="1000" src="assets/papers/boardroom-intervention.webp" alt="A budget revision propagating through a decision graph"></button><figcaption>A budget revision becomes an explicit graph update.</figcaption></figure>
     </div>
     <div>
       <h3>BoardroomAI: Dependency-Aware Human-Steerable Multi-Agent Deliberation through Evolving Decision Graphs</h3>
@@ -505,7 +496,7 @@
     </div>
   </article>
   <article class="bg-white rounded-xl shadow-md p-6 md:p-8 pub split" id="gadcn">
-    <figure><button class="zoom" type="button"><img loading="lazy" width="1800" height="1000" src="assets/papers/gadcn-ddct-unet.webp" alt="DDCT-UNet architecture diagram"></button><figcaption>DDCT-UNet as a pre-aligner (top) and its end-to-end variant (bottom).</figcaption></figure>
+    <figure><button class="zoom" type="button"><img loading="lazy" width="1800" height="480" src="assets/papers/gadcn-ddct-unet.webp" alt="DDCT-UNet architecture diagram"></button><figcaption>DDCT-UNet pre-aligner with log-Euclidean skip merges.</figcaption></figure>
     <div>
       <h3>Geometry-Aware Deep Congruence Networks for Manifold Learning in Cross-Subject Motor Imagery</h3>
       <p class="authors"><b>Sanjeev Manivannan</b>, Chandra Shekar Lakshminarayan</p>
@@ -522,7 +513,6 @@
   </article>
   <article class="bg-white rounded-xl shadow-md p-6 md:p-8 pub split" id="deepfake">
     <div>
-      <figure><button class="zoom" type="button"><img loading="lazy" src="assets/papers/deepfake-architecture.webp" alt="Self-supervised style representation learning pipeline"></button><figcaption>Stage 1: self-supervised reconstruction of style codes.</figcaption></figure>
       <figure><button class="zoom" type="button"><img loading="lazy" src="assets/papers/deepfake-latent.webp" alt="PCA of real and synthetic faces in pixel space and W+ space"></button><figcaption>Real (blue) and synthetic (red) faces in pixel space and W+ space.</figcaption></figure>
     </div>
     <div>
