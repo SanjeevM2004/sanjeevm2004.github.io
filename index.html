@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sanjeev M | AI/ML Engineer</title>
+    <title>Sanjeev Manivannan | AI Researcher</title>
+    <meta name="description" content="Sanjeev Manivannan, MS student in Computer Science at NYU Courant. Research in representation learning, reinforcement learning and agentic systems.">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
     <!-- Tailwind CSS for styling -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
     <!-- Custom CSS for page transitions and minor adjustments -->
@@ -20,6 +22,47 @@
             background-color: rgba(255, 255, 255, 0.8);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
+        }
+        /* Site-wide */
+        body { font-family: "Source Sans 3", system-ui, sans-serif; }
+        main ul.list-inside { list-style-position: outside; padding-left: 1.25rem; }
+        h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; }
+        #header { box-shadow: none; border-bottom: 1px solid #e5e7eb; background: rgba(255,255,255,.94); }
+        #header .nav-button[aria-current]:not(.text-2xl) { color: #1d4ed8; font-weight: 600; }
+        main .shadow-md { box-shadow: none; border: 1px solid #e5e7eb; border-radius: .5rem; }
+        footer { border-top: 1px solid #e5e7eb; }
+        @media (min-width: 768px) { #experience-page .md\:flex-shrink-0 { width: 190px; } }
+        /* Home */
+        .home { padding-top: 4rem; padding-bottom: 2rem; color: #374151; font-size: 1.0625rem; line-height: 1.6; }
+        .hero { display: grid; grid-template-columns: minmax(0,1fr) 330px; gap: 4rem; align-items: start; }
+        .home h1 { font-size: 3rem; line-height: 1.1; font-weight: 700; letter-spacing: -.015em; color: #111827; }
+        .home h2 { font-size: 1.5rem; font-weight: 600; color: #111827; padding-bottom: .5rem; margin-bottom: 1rem; border-bottom: 1px solid #e5e7eb; }
+        .home .role { margin-top: .75rem; font-size: 1.1875rem; line-height: 1.45; color: #1d4ed8; }
+        .home .bio { margin-top: 1.25rem; max-width: 65ch; }
+        .home .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.5rem; }
+        .home .links a { display: inline-flex; align-items: center; gap: .5rem; color: #111827; font-weight: 600; }
+        .home .links a:hover { color: #1d4ed8; text-decoration: underline; }
+        .home .news dt { color: #6b7280; font-size: .9375rem; }
+        .home .news dd { margin-bottom: .75rem; line-height: 1.4; }
+        .home .block { margin-top: 4rem; }
+        .home .pubrow { display: grid; grid-template-columns: 170px minmax(0,1fr); gap: 1.5rem; align-items: center; width: 100%; text-align: left; padding: 1rem 0; border-bottom: 1px solid #f3f4f6; }
+        .home .pubrow img { width: 170px; height: 104px; object-fit: contain; border: 1px solid #e5e7eb; background: #fff; padding: 4px; }
+        .home .pubrow b, .home .pubrow i, .home .pubrow em { display: block; font-style: normal; }
+        .home .pubrow b { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: 1.125rem; line-height: 1.35; color: #111827; }
+        .home .pubrow:hover b { color: #1d4ed8; }
+        .home .pubrow i { color: #6b7280; margin-top: .25rem; }
+        .home .pubrow em { color: #1d4ed8; }
+        .home .more { margin-top: 1rem; color: #1d4ed8; font-weight: 600; }
+        .home .more:hover { text-decoration: underline; }
+        .home .skills { display: grid; grid-template-columns: 200px minmax(0,1fr); gap: .5rem 1.5rem; }
+        .home .skills dt { color: #111827; font-weight: 600; }
+        @media (max-width: 900px) { .hero { grid-template-columns: 1fr; gap: 2.5rem; } }
+        @media (max-width: 600px) {
+            .home { padding-top: 2.5rem; }
+            .home h1 { font-size: 2.25rem; }
+            .home .pubrow { grid-template-columns: 1fr; gap: .75rem; }
+            .home .skills { grid-template-columns: 1fr; gap: 0; }
+            .home .skills dd { margin-bottom: .75rem; }
         }
         /* Publications */
         #publication-page .pub { color: #4b5563; line-height: 1.6; }
@@ -96,7 +139,7 @@
                 <button data-page="home" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 block w-full text-left px-3 py-2 rounded-md text-base font-medium transition-colors">Home</button>
                 <button data-page="experience" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 block w-full text-left px-3 py-2 rounded-md text-base font-medium transition-colors">Experience</button>
                 <button data-page="projects" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 block w-full text-left px-3 py-2 rounded-md text-base font-medium transition-colors">Projects</button>
-                <button data-page="publication" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 block w-full text-left px-3 py-2 rounded-md text-base font-medium transition-colors">Publication</button>
+                <button data-page="publication" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 block w-full text-left px-3 py-2 rounded-md text-base font-medium transition-colors">Publications</button>
                 <button data-page="education" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 block w-full text-left px-3 py-2 rounded-md text-base font-medium transition-colors">Education</button>
                 <button data-page="resume" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 block w-full text-left px-3 py-2 rounded-md text-base font-medium transition-colors">Resume</button>
             </div>
@@ -106,93 +149,54 @@
     <main>
         <!-- Home Page Section -->
         <section id="home-page" class="page-section active">
-            <div class="text-center py-16 md:py-24 bg-blue-50">
-                <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 tracking-tight">Sanjeev M</h1>
-                <p class="mt-4 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">AI/ML Engineer & Researcher</p>
-                <div class="mt-8 flex justify-center space-x-6">
-                    <a href="https://github.com/SanjeevM2004" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-gray-900" aria-label="GitHub Profile"><svg class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.492.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.378.203 2.398.1 2.65.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.942.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd" /></svg></a>
-                    <a href="http://www.linkedin.com/in/sanjeevmtechprophecy" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-gray-900" aria-label="LinkedIn Profile"><svg class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
-                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sanjeev.manivannan@gmail.com" 
-                       target="_blank" 
-                       rel="noopener noreferrer" 
-                       class="text-gray-500 hover:text-gray-900" 
-                       aria-label="Email">
-                      <svg class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 home">
+                <div class="hero">
+                    <div>
+                        <h1>Sanjeev Manivannan</h1>
+                        <p class="role">MS student in Computer Science<br>Courant Institute of Mathematical Sciences, New York University</p>
+                        <p class="bio">I am an AI researcher drawn to questions I cannot leave unexplored, with intuition shaping my hypotheses and curiosity sustaining the work of testing them. My focus is representation learning, decision-making, and generalization: building efficient AI systems grounded in mathematics and engineering.</p>
+                        <p class="bio">I hold a BTech in Biological Engineering, an MTech in Computational Biology, and a minor in AI and ML from IIT Madras.</p>
+                        <div class="links"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sanjeev.manivannan@gmail.com" target="_blank" rel="noopener noreferrer"><svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/>
-                      </svg>
-                    </a>
+                      </svg>Email</a><a href="https://scholar.google.com/citations?user=QOOM9V4AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a><a href="https://github.com/SanjeevM2004" target="_blank" rel="noopener noreferrer"><svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.492.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.378.203 2.398.1 2.65.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.942.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd" /></svg>GitHub</a><a href="http://www.linkedin.com/in/sanjeevmtechprophecy" target="_blank" rel="noopener noreferrer"><svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>LinkedIn</a></div>
+                    </div>
+                    <div class="news">
+                        <h2>News</h2>
+                        <dl>
+                            <dt>Oct 2026</dt><dd>MP-MNCA is on arXiv.</dd>
+                            <dt>Sept 2026</dt><dd>Started the MS in Computer Science at NYU Courant.</dd>
+                            <dt>Aug 2026</dt><dd>BoardroomAI is on arXiv.</dd>
+                            <dt>May 2026</dt><dd>Second-order actor-critic paper is on arXiv; part of the DEMO Workshop at ICML 2026.</dd>
+                            <dt>Nov 2025</dt><dd>Geometry-aware deep congruence networks are on arXiv.</dd>
+                        </dl>
+                    </div>
                 </div>
-            </div>
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 md:p-8">
-                    <h2 class="text-3xl font-bold text-gray-800 mb-6">About Me</h2>
-                    <p class="text-gray-600 text-lg leading-relaxed">
-                      I am an AI researcher drawn to questions I cannot leave unexplored, with intuition shaping my hypotheses and curiosity sustaining the work of testing them. My focus is representation learning, decision-making, and generalization—building efficient AI systems grounded in mathematics and engineering. I am pursuing an MS in Computer Science at NYU’s Courant Institute of Mathematical Sciences and hold a BTech in Biological Engineering, an MTech in Computational Biology, and a minor in AI and ML from IIT Madras.
-                    </p>
+                <div class="block">
+                    <h2>Selected research</h2>
+                    <button data-page="publication" class="nav-button pubrow">
+                        <img src="assets/papers/boardroom-overview.webp" alt="BoardroomAI overview" loading="lazy">
+                        <span><b>BoardroomAI: Dependency-Aware Human-Steerable Multi-Agent Deliberation through Evolving Decision Graphs</b><i>Sanjeev Manivannan</i><em>AI CoCreate Workshop, ECCV 2026</em></span>
+                    </button>
+                    <button data-page="publication" class="nav-button pubrow">
+                        <img src="assets/papers/sottac-benchmarks.webp" alt="Reinforcement learning benchmark curves" loading="lazy">
+                        <span><b>Second-Order Actor-Critic Methods for Discounted MDPs via Policy Hessian Decomposition</b><i>Sanjeev Manivannan, Shuban V</i><em>DEMO Workshop, ICML 2026</em></span>
+                    </button>
+                    <button data-page="publication" class="nav-button pubrow">
+                        <img src="assets/papers/deepfake-latent.webp" alt="Real and synthetic faces in latent space" loading="lazy">
+                        <span><b>Learning Self-Supervised Style Representations for Detecting AI-Generated Faces</b><i>Tharun Anand, Sanjeev Manivannan, Siva Sankar S, Kaushik Mitra</i><em>GenAI Watermarking Workshop, ICLR 2025</em></span>
+                    </button>
+                    <button data-page="publication" class="nav-button more">All publications</button>
                 </div>
-                <div class="mt-12 bg-white rounded-xl shadow-md overflow-hidden p-6 md:p-8">
-                    <h2 class="text-3xl font-bold text-gray-800 mb-6">Core Competencies</h2>
-                      <!-- Advanced -->
-                      <div>
-                        <h3 class="text-lg font-semibold mb-3">Advanced</h3>
-                        <div class="flex flex-wrap gap-3">
-                          <span class="bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full">Machine Learning (ML)</span>
-                          <span class="bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full">Agent-RAG</span>
-                          <span class="bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full">Vector DB</span>
-                          <span class="bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full">Semantic Search</span>
-                          <span class="bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full">TensorFlow</span>
-                          <span class="bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full">PyTorch</span>
-                          <span class="bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full">Scikit Learn</span>
-                          <span class="bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full">PowerBI</span>
-                          <span class="bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full">Azure</span>
-                          <span class="bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full">GCP</span>
-                          <span class="bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full">AWS</span>
-                          <span class="bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full">LangChain</span>
-                          <span class="bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full">Docker</span>
-                          <span class="bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full">Kubernetes</span>
-                          <span class="bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full">DSA</span>
-                          <span class="bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full">ReactJS</span>
-                          <span class="bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full">Blockchain</span>
-                          <span class="bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full">Full-Stack Development</span>
-                          <span class="bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full">MongoDB</span>
-                        </div>
-                      </div>
-                  
-                      <!-- Intermediate -->
-                      <div>
-                        <h3 class="text-lg font-semibold mb-3">Intermediate</h3>
-                        <div class="flex flex-wrap gap-3">
-                          <span class="bg-green-100 text-green-800 text-sm font-medium px-4 py-2 rounded-full">C</span>
-                          <span class="bg-green-100 text-green-800 text-sm font-medium px-4 py-2 rounded-full">C++</span>
-                          <span class="bg-green-100 text-green-800 text-sm font-medium px-4 py-2 rounded-full">Java</span>
-                          <span class="bg-green-100 text-green-800 text-sm font-medium px-4 py-2 rounded-full">Python</span>
-                          <span class="bg-green-100 text-green-800 text-sm font-medium px-4 py-2 rounded-full">MATLAB</span>
-                          <span class="bg-green-100 text-green-800 text-sm font-medium px-4 py-2 rounded-full">SQL</span>
-                          <span class="bg-green-100 text-green-800 text-sm font-medium px-4 py-2 rounded-full">MySQL</span>
-                          <span class="bg-green-100 text-green-800 text-sm font-medium px-4 py-2 rounded-full">Frontend</span>
-                          <span class="bg-green-100 text-green-800 text-sm font-medium px-4 py-2 rounded-full">AutoCAD</span>
-                          <span class="bg-green-100 text-green-800 text-sm font-medium px-4 py-2 rounded-full">JSON</span>
-                          <span class="bg-green-100 text-green-800 text-sm font-medium px-4 py-2 rounded-full">GitHub</span>
-                        </div>
-                      </div>
-                  
-                      <!-- Basic -->
-                      <div>
-                        <h3 class="text-lg font-semibold mb-3">Basic</h3>
-                        <div class="flex flex-wrap gap-3">
-                          <span class="bg-yellow-100 text-yellow-800 text-sm font-medium px-4 py-2 rounded-full">VS Code</span>
-                          <span class="bg-yellow-100 text-yellow-800 text-sm font-medium px-4 py-2 rounded-full">Linux</span>
-                          <span class="bg-yellow-100 text-yellow-800 text-sm font-medium px-4 py-2 rounded-full">MS PowerPoint</span>
-                          <span class="bg-yellow-100 text-yellow-800 text-sm font-medium px-4 py-2 rounded-full">MS Excel</span>
-                          <span class="bg-yellow-100 text-yellow-800 text-sm font-medium px-4 py-2 rounded-full">LaTeX</span>
-                          <span class="bg-yellow-100 text-yellow-800 text-sm font-medium px-4 py-2 rounded-full">Canva</span>
-                          <span class="bg-yellow-100 text-yellow-800 text-sm font-medium px-4 py-2 rounded-full">Hugging Face</span>
-                          <span class="bg-yellow-100 text-yellow-800 text-sm font-medium px-4 py-2 rounded-full">Virtual Machines</span>
-                          <span class="bg-yellow-100 text-yellow-800 text-sm font-medium px-4 py-2 rounded-full">Cloud Computing</span>
-                          <span class="bg-yellow-100 text-yellow-800 text-sm font-medium px-4 py-2 rounded-full">CLI</span>
-                          <span class="bg-yellow-100 text-yellow-800 text-sm font-medium px-4 py-2 rounded-full">git</span>
-                        </div>
-                      </div>
+                <div class="block">
+                    <h2>Technical skills</h2>
+                    <dl class="skills">
+                        <dt>Programming</dt><dd>Python, C++, Java, JavaScript, SQL, MATLAB</dd>
+                        <dt>ML and deep learning</dt><dd>PyTorch, TensorFlow, JAX, scikit-learn, CLIP, Power BI</dd>
+                        <dt>LLMs and agents</dt><dd>LangChain, Graphiti, RAG, AWS Bedrock, GCP</dd>
+                        <dt>Retrieval and search</dt><dd>ChromaDB, Elasticsearch, OpenSearch</dd>
+                        <dt>Backend and MLOps</dt><dd>FastAPI, REST/GraphQL APIs, Docker</dd>
+                        <dt>Cloud and databases</dt><dd>Apache Spark, MySQL, MongoDB, Redis</dd>
+                    </dl>
                 </div>
             </div>
         </section>
@@ -202,13 +206,14 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                 <h2 class="text-3xl font-bold text-gray-800 mb-8">Professional Experience</h2>
                 <div class="space-y-8">
-                    <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 md:p-8"><div class="md:flex"><div class="md:flex-shrink-0"><div class="text-sm font-semibold text-blue-600 uppercase tracking-wide">May 2025 - Jul 2025</div></div><div class="mt-4 md:mt-0 md:ml-6"><h3 class="text-xl font-bold text-gray-900">Industrial and Functional AI Decision Analyst</h3><p class="text-md font-medium text-gray-700">Accenture</p><ul class="mt-4 list-disc list-inside text-gray-600 space-y-2"><li>Architected an AI-driven platform for personalized portfolio optimization and strategic market intelligence.</li><li>Developed a 3-tier asynchronous agentic system featuring validation-based self-healing and autonomous subsystems.</li><li>Engineered RAG sub-agents with vector DBs, finance APIs & bandit RL for risk-based recommendations.</li><li>Built a full-stack app with PowerBI dashboards, live candlesticks, & a thread-specific long-memory chatbot.</li></ul></div></div></div>
                     <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 md:p-8"><div class="md:flex"><div class="md:flex-shrink-0"><div class="text-sm font-semibold text-blue-600 uppercase tracking-wide">Aug 2025 - Ongoing</div></div><div class="mt-4 md:mt-0 md:ml-6"><h3 class="text-xl font-bold text-gray-900">ML Engineer Intern (Part-time)</h3><p class="text-md font-medium text-gray-700">Agentboutique.ai</p><ul class="mt-4 list-disc list-inside text-gray-600 space-y-2"><li>Performing research on semantic retrieval and agent optimization for intelligent administrative task automation.</li><li>Investigating chunking, indexing (KNN, HNSW), retrievers, and RAG variants to optimize long-context semantic retrieval.</li><li>Iteratively refining a production-grade RAG chatbot with enhanced agent routing and response control.</li></ul></div></div></div>
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 md:p-8"><div class="md:flex"><div class="md:flex-shrink-0"><div class="text-sm font-semibold text-blue-600 uppercase tracking-wide">May 2025 - Jul 2025</div></div><div class="mt-4 md:mt-0 md:ml-6"><h3 class="text-xl font-bold text-gray-900">Industrial and Functional AI Decision Analyst</h3><p class="text-md font-medium text-gray-700">Accenture</p><ul class="mt-4 list-disc list-inside text-gray-600 space-y-2"><li>Architected an AI-driven platform for personalized portfolio optimization and strategic market intelligence.</li><li>Developed a 3-tier asynchronous agentic system featuring validation-based self-healing and autonomous subsystems.</li><li>Engineered RAG sub-agents with vector DBs, finance APIs & bandit RL for risk-based recommendations.</li><li>Built a full-stack app with PowerBI dashboards, live candlesticks, & a thread-specific long-memory chatbot.</li></ul></div></div></div>
                     <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 md:p-8"><div class="md:flex"><div class="md:flex-shrink-0"><div class="text-sm font-semibold text-blue-600 uppercase tracking-wide">Dec 2024 - Jan 2025</div></div><div class="mt-4 md:mt-0 md:ml-6"><h3 class="text-xl font-bold text-gray-900">ML Intern</h3><p class="text-md font-medium text-gray-700">Techconative.ai</p><ul class="mt-4 list-disc list-inside text-gray-600 space-y-2"><li>Developed semantic search for text, image & video embeddings using Chroma, Elasticsearch, and OpenSearch vector DBs.</li><li>Benchmarked Hugging Face & Transformer.js models; fine-tuned CLIP via contrastive learning for multimodal alignment.</li><li>Built FastAPI pipelines for parallel inference and architected a hierarchical agentic chatbot with Google Chat API integration.</li></ul></div></div></div>
-                    <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 md:p-8"><div class="md:flex"><div class="md:flex-shrink-0"><div class="text-sm font-semibold text-blue-600 uppercase tracking-wide">May 2023 - Jul 2023</div></div><div class="mt-4 md:mt-0 md:ml-6"><h3 class="text-xl font-bold text-gray-900">AI Software Intern</h3><p class="text-md font-medium text-gray-700">HEYDAW Technologies</p><ul class="mt-4 list-disc list-inside text-gray-600 space-y-2"><li>Automated data workflows using GPT-3.5-turbo & fine-tuned GPT-4, enabling speech-prompt collaboration in Reaper Ops.</li><li>Authored 200+ tailored Python functions and optimized GPT-2 tokenization for scalable NLP and decision-making pipelines.</li></ul></div></div></div>
                     <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 md:p-8"><div class="md:flex"><div class="md:flex-shrink-0"><div class="text-sm font-semibold text-blue-600 uppercase tracking-wide">Dec 2023 - Jan 2024</div></div><div class="mt-4 md:mt-0 md:ml-6"><h3 class="text-xl font-bold text-gray-900">AI Intern</h3><p class="text-md font-medium text-gray-700">Ubud Technologies</p><ul class="mt-4 list-disc list-inside text-gray-600 space-y-2"><li>Implemented Image Segmentation with background removal, and a plug-and-play Diffusion model to design Virtual fitting rooms.</li><li>Exercised use of Generative Adversarial Networks (GANs), Stable Diffusion, ControlNet (pose estimation), LoRA, etc.</li></ul></div></div></div>
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 md:p-8"><div class="md:flex"><div class="md:flex-shrink-0"><div class="text-sm font-semibold text-blue-600 uppercase tracking-wide">May 2023 - Jul 2023</div></div><div class="mt-4 md:mt-0 md:ml-6"><h3 class="text-xl font-bold text-gray-900">AI Software Intern</h3><p class="text-md font-medium text-gray-700">HEYDAW Technologies</p><ul class="mt-4 list-disc list-inside text-gray-600 space-y-2"><li>Automated data workflows using GPT-3.5-turbo & fine-tuned GPT-4, enabling speech-prompt collaboration in Reaper Ops.</li><li>Authored 200+ tailored Python functions and optimized GPT-2 tokenization for scalable NLP and decision-making pipelines.</li></ul></div></div></div>
                 </div>
-                <h2 class="text-3xl font-bold text-gray-800 mt-16 mb-8">Research & Club Experience</h2>
+                <h2 class="text-3xl font-bold text-gray-800 mt-16 mb-8">Research &amp; Club Experience</h2>
+                <div class="space-y-8">
                     <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 md:p-8">
                       <div class="md:flex">
                         <div class="md:flex-shrink-0">
@@ -612,8 +617,7 @@
     <!-- Footer -->
     <footer class="bg-white mt-12">
         <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center text-gray-500">
-            <p>&copy; 2025 Sanjeev M. All Rights Reserved.</p>
-            <p class="text-sm mt-1">Hosted on GitHub Pages.</p>
+            <p>&copy; 2026 Sanjeev Manivannan</p>
         </div>
     </footer>
 
@@ -631,6 +635,9 @@
                 pageSections.forEach(section => section.classList.remove('active'));
                 const activePage = document.getElementById(pageId + '-page');
                 if (activePage) activePage.classList.add('active');
+                document.querySelectorAll('#header .nav-button').forEach(b => {
+                    if (b.dataset.page === pageId) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+                });
                 window.scrollTo(0, 0);
             }
 
