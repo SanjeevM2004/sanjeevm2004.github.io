@@ -1,674 +1,715 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sanjeev Manivannan | AI Researcher</title>
-    <meta name="description" content="Sanjeev Manivannan, MS student in Computer Science at NYU Courant. Research in representation learning, reinforcement learning and agentic systems.">
-    <!-- Tailwind CSS for styling -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
-    <!-- Custom CSS for page transitions and minor adjustments -->
-    <style>
-        html { scroll-behavior: smooth; }
-        .page-section { display: none; }
-        .page-section.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        .active { animation: fadeIn 0.5s ease-in-out; }
-        .sticky-header {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            background-color: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-        }
-        /* Site-wide */
-        main ul.list-inside { list-style-position: outside; padding-left: 1.25rem; }
-        #header { box-shadow: none; border-bottom: 1px solid #e5e7eb; background: rgba(255,255,255,.94); }
-        #header .nav-button[aria-current]:not(.text-2xl) { color: #1d4ed8; font-weight: 600; }
-        main .shadow-md { box-shadow: none; border: 1px solid #e5e7eb; border-radius: .5rem; }
-        footer { border-top: 1px solid #e5e7eb; }
-        @media (min-width: 768px) { #experience-page .md\:flex-shrink-0 { width: 190px; } }
-        /* Home */
-        .home { padding-top: 4rem; padding-bottom: 2rem; color: #374151; font-size: 1.0625rem; line-height: 1.6; }
-        .hero { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; gap: 4rem; }
-        .home .portrait { flex: none; width: 320px; height: 320px; border-radius: .5rem; }
-        .home h1 { font-size: 3rem; line-height: 1.1; font-weight: 700; letter-spacing: -.015em; color: #111827; }
-        .home h2 { font-size: 1.5rem; font-weight: 600; color: #111827; padding-bottom: .5rem; margin-bottom: 1rem; border-bottom: 1px solid #e5e7eb; }
-        .home .role { margin-top: .75rem; font-size: 1.1875rem; line-height: 1.45; color: #1d4ed8; }
-        .home .bio { margin-top: 1.25rem; max-width: 78ch; }
-        .home .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.5rem; }
-        .home .links a { display: inline-flex; align-items: center; gap: .5rem; color: #111827; font-weight: 600; }
-        .home .links a:hover { color: #1d4ed8; text-decoration: underline; }
-        .home .block { margin-top: 4rem; }
-        .home .skills { display: grid; grid-template-columns: 200px minmax(0,1fr); gap: .5rem 1.5rem; }
-        .home .skills dt { color: #111827; font-weight: 600; }
-        @media (max-width: 900px) {
-            .hero { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
-            .home .portrait { width: 200px; height: 200px; }
-        }
-        @media (max-width: 600px) {
-            .home { padding-top: 2.5rem; }
-            .home h1 { font-size: 2.25rem; }
-            .home .skills { grid-template-columns: 1fr; gap: 0; }
-            .home .skills dd { margin-bottom: .75rem; }
-        }
-        /* Publications */
-        #publication-page .pub { color: #4b5563; line-height: 1.6; }
-        #publication-page .pub.split { display: grid; grid-template-columns: 300px minmax(0,1fr); gap: 2rem; align-items: start; }
-        #publication-page .pub h3 { font-size: 1.35rem; line-height: 1.3; font-weight: 700; color: #111827; }
-        #publication-page .authors { margin-top: .5rem; color: #6b7280; }
-        #publication-page .authors b { color: #111827; font-weight: 600; }
-        #publication-page .venue { margin-top: .125rem; color: #1d4ed8; font-weight: 600; }
-        #publication-page .sum { margin-top: .75rem; max-width: 75ch; }
-        #publication-page .acts { display: flex; flex-wrap: wrap; gap: .375rem 1.125rem; margin-top: .75rem; }
-        #publication-page .acts a, #publication-page summary { color: #2563eb; font-weight: 600; }
-        #publication-page .acts a:hover { text-decoration: underline; }
-        #publication-page details { margin-top: .5rem; }
-        #publication-page summary { cursor: pointer; width: max-content; }
-        #publication-page pre { margin-top: .5rem; padding: .75rem .875rem; background: #f3f4f6; font-size: .8125rem; line-height: 1.5; overflow-x: auto; }
-        #publication-page figure { min-width: 0; }
-        #publication-page .zoom { display: block; width: 100%; padding: .5rem; border: 1px solid #e5e7eb; background: #fff; cursor: zoom-in; }
-        #publication-page .zoom:hover { border-color: #2563eb; }
-        #publication-page .zoom img { width: 100%; height: auto; }
-        #publication-page figcaption { margin-top: .5rem; font-size: .875rem; line-height: 1.45; color: #6b7280; }
-        #publication-page .player { max-width: 720px; margin-top: 1.25rem; border: 1px solid #e5e7eb; padding: .875rem; }
-        #publication-page .cols { display: grid; grid-template-columns: repeat(5,1fr); text-align: center; font-size: .875rem; margin-bottom: .375rem; }
-        #publication-page .cols b { color: #1d4ed8; }
-        #publication-page .frames { position: relative; padding-top: 19.65%; }
-        #publication-page .frames img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; visibility: hidden; }
-        #publication-page .frames img.on { visibility: visible; }
-        #publication-page .ctl { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
-        #publication-page .ctl button { min-height: 36px; padding: .125rem .75rem; border: 1px solid #d1d5db; border-radius: .375rem; background: #fff; color: #374151; font-size: .875rem; }
-        #publication-page .ctl button:hover { border-color: #2563eb; }
-        #publication-page .ctl button[aria-pressed=true] { background: #2563eb; border-color: #2563eb; color: #fff; }
-        #publication-page .ctl .play { width: 76px; margin-right: .5rem; }
-        #lightbox { border: 0; padding: 1rem; width: 96vw; max-width: 1500px; max-height: 96vh; margin: auto; }
-        #lightbox::backdrop { background: rgba(17,24,39,.8); }
-        #lightbox img { width: 100%; max-height: 84vh; object-fit: contain; }
-        #lightbox button { float: right; color: #2563eb; padding: .25rem .5rem; }
-        @media (max-width: 767px) {
-            #publication-page .pub.split { display: flex; flex-direction: column; gap: 1.125rem; align-items: stretch; }
-            #publication-page .cols { font-size: .68rem; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanjeev Manivannan | AI Researcher</title>
+  <meta name="description" content="Sanjeev Manivannan, MS student in Computer Science at NYU Courant. Research in representation learning, reinforcement learning and agentic systems.">
+  <meta name="theme-color" content="#0a0c11">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sanjeev Manivannan | AI Researcher">
+  <meta property="og:description" content="Representation learning, decision-making and agentic systems. MS CS at NYU Courant.">
+  <meta property="og:url" content="https://sanjeevm2004.github.io/">
+  <meta property="og:image" content="https://sanjeevm2004.github.io/assets/profile.webp">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235eead4'/%3E%3Cstop offset='.55' stop-color='%238b9dff'/%3E%3Cstop offset='1' stop-color='%23f5b84b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='21.5' font-family='monospace' font-weight='700' font-size='14' text-anchor='middle' fill='%230a0c11'%3ESM%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Sanjeev Manivannan",
+    "alternateName": "Sanjeev M",
+    "url": "https://sanjeevm2004.github.io/",
+    "image": "https://sanjeevm2004.github.io/assets/profile.webp",
+    "jobTitle": "AI Researcher",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "New York University, Courant Institute of Mathematical Sciences" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Madras" },
+    "sameAs": [
+      "https://github.com/SanjeevM2004",
+      "https://scholar.google.com/citations?user=QOOM9V4AAAAJ",
+      "http://www.linkedin.com/in/sanjeevmtechprophecy"
+    ]
+  }
+  </script>
 </head>
-<body class="bg-gray-50">
+<body>
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.492.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.378.203 2.398.1 2.65.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.942.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zm-1 1l9 7 9-7"/></symbol>
+    <symbol id="i-scholar" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm-6.18 9.5v4L12 20l6.18-3.5v-4L12 16l-6.18-3.5z"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H6a1 1 0 00-1 1v16a1 1 0 001 1h12a1 1 0 001-1V8l-5-5zm0 0v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M8 7h9v9"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 9l-4 3 4 3M16 9l4 3-4 3"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 18a7 7 0 100-14 7 7 0 000 14zm9 3l-4.35-4.35"/></symbol>
+  </svg>
 
-    <!-- Header / Navigation -->
-    <nav id="header" class="sticky-header shadow-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <div class="flex items-center">
-                    <button data-page="home" class="nav-button text-2xl font-bold text-gray-800 hover:text-blue-600 transition-colors">
-                        Sanjeev M
-                    </button>
-                </div>
-                <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-4">
-                        <button data-page="home" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</button>
-                        <button data-page="experience" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Experience</button>
-                        <button data-page="projects" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Projects</button>
-                        <button data-page="publication" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Publications</button>
-                        <button data-page="education" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Education</button>
-                        <button data-page="resume" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Resume</button>
-                    </div>
-                </div>
-                <div class="-mr-2 flex md:hidden">
-                    <button id="mobile-menu-button" type="button" class="bg-gray-200 inline-flex items-center justify-center p-2 rounded-md text-gray-500 hover:text-gray-800 hover:bg-gray-300 focus:outline-none">
-                        <span class="sr-only">Open main menu</span>
-                        <svg id="hamburger-icon" class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
-                        <svg id="close-icon" class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-        <div class="hidden md:hidden" id="mobile-menu">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <button data-page="home" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 block w-full text-left px-3 py-2 rounded-md text-base font-medium transition-colors">Home</button>
-                <button data-page="experience" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 block w-full text-left px-3 py-2 rounded-md text-base font-medium transition-colors">Experience</button>
-                <button data-page="projects" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 block w-full text-left px-3 py-2 rounded-md text-base font-medium transition-colors">Projects</button>
-                <button data-page="publication" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 block w-full text-left px-3 py-2 rounded-md text-base font-medium transition-colors">Publications</button>
-                <button data-page="education" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 block w-full text-left px-3 py-2 rounded-md text-base font-medium transition-colors">Education</button>
-                <button data-page="resume" class="nav-button text-gray-600 hover:bg-gray-200 hover:text-gray-900 block w-full text-left px-3 py-2 rounded-md text-base font-medium transition-colors">Resume</button>
-            </div>
-        </div>
-    </nav>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="ambient" aria-hidden="true"></div>
 
-    <main>
-        <!-- Home Page Section -->
-        <section id="home-page" class="page-section active">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 home">
-                <div class="hero">
-                    <img class="portrait" src="assets/profile.webp" width="800" height="800" alt="Portrait of Sanjeev Manivannan">
-                    <div>
-                        <h1>Sanjeev Manivannan</h1>
-                        <p class="role">MS student in Computer Science<br>Courant Institute of Mathematical Sciences, New York University</p>
-                        <p class="bio">I am an AI researcher drawn to questions I cannot leave unexplored, with intuition shaping my hypotheses and curiosity sustaining the work of testing them. My focus is representation learning, decision-making, and generalization: building efficient AI systems grounded in mathematics and engineering.</p>
-                        <p class="bio">I hold a BTech in Biological Engineering, an MTech in Computational Biology, and a minor in AI and ML from IIT Madras.</p>
-                        <div class="links"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sanjeev.manivannan@gmail.com" target="_blank" rel="noopener noreferrer"><svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/>
-                      </svg>Email</a><a href="https://scholar.google.com/citations?user=QOOM9V4AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a><a href="https://github.com/SanjeevM2004" target="_blank" rel="noopener noreferrer"><svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.492.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.378.203 2.398.1 2.65.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.942.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd" /></svg>GitHub</a><a href="http://www.linkedin.com/in/sanjeevmtechprophecy" target="_blank" rel="noopener noreferrer"><svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>LinkedIn</a></div>
-                    </div>
-                </div>
-                <div class="block">
-                    <h2>Skills</h2>
-                    <dl class="skills">
-                        <dt>Languages</dt><dd>Python, C++, Java, JavaScript, SQL, MATLAB, Racket</dd>
-                        <dt>CS foundations</dt><dd>Data structures and algorithms, graph algorithms, OOP, operating systems, concurrent and distributed programming, asynchronous programming</dd>
-                        <dt>ML frameworks</dt><dd>PyTorch, TensorFlow, JAX, scikit-learn, NumPy, pandas</dd>
-                        <dt>Representation learning</dt><dd>Self-supervised and contrastive learning, BYOL, masked representation learning, metric learning, multimodal learning, geometric deep learning, Riemannian geometry (SPD manifolds)</dd>
-                        <dt>RL and world models</dt><dd>MDPs, actor-critic methods, JEPA, TD-MPC2, temporal straightening</dd>
-                        <dt>Generative AI</dt><dd>Transformers, diffusion models, VLMs, CLIP, ControlNet, LoRA and PEFT, autoregressive generation</dd>
-                        <dt>LLM inference</dt><dd>vLLM, Ollama, quantization, speculative decoding, KV and prefix caching, continuous batching, PagedAttention, latency profiling</dd>
-                        <dt>Agents</dt><dd>LangChain, LangGraph, MCP, multi-agent orchestration, persistent memory, human in the loop, LLM-as-a-judge</dd>
-                        <dt>Retrieval and knowledge</dt><dd>RAG, knowledge graphs, Graphiti, hybrid search, reranking, ChromaDB, Elasticsearch, OpenSearch</dd>
-                        <dt>Computer vision</dt><dd>Object detection, image segmentation, video understanding, 3D reconstruction, multiview geometry, depth estimation, point clouds</dd>
-                        <dt>Speech</dt><dd>Automatic speech recognition, text-to-speech, Whisper</dd>
-                        <dt>Data engineering</dt><dd>Apache Spark, PySpark, Spark SQL, Hadoop, ELT, Power BI</dd>
-                        <dt>Cloud and MLOps</dt><dd>AWS (EC2, SageMaker, Bedrock), GCP, Docker, Kubernetes, FastAPI, REST/GraphQL APIs, Linux, Git</dd>
-                        <dt>HPC</dt><dd>GPU computing, Slurm</dd>
-                        <dt>Databases</dt><dd>PostgreSQL, MySQL, MongoDB, SQLite, Redis</dd>
-                        <dt>Statistics</dt><dd>Hypothesis testing, experimental design, biostatistics, time-series forecasting, dimensionality reduction (PCA, LDA)</dd>
-                        <dt>Applied domains</dt><dd>Bioinformatics, brain-computer interfaces, portfolio optimization, risk modeling (VaR, CVaR), personalized recommendations</dd>
-                    </dl>
-                </div>
-            </div>
-        </section>
-
-        <!-- Experience Page Section -->
-        <section id="experience-page" class="page-section">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                <h2 class="text-3xl font-bold text-gray-800 mb-8">Professional Experience</h2>
-                <div class="space-y-8">
-                    <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 md:p-8"><div class="md:flex"><div class="md:flex-shrink-0"><div class="text-sm font-semibold text-blue-600 uppercase tracking-wide">Aug 2025 - Ongoing</div></div><div class="mt-4 md:mt-0 md:ml-6"><h3 class="text-xl font-bold text-gray-900">ML Engineer Intern (Part-time)</h3><p class="text-md font-medium text-gray-700">Agentboutique.ai</p><ul class="mt-4 list-disc list-inside text-gray-600 space-y-2"><li>Performing research on semantic retrieval and agent optimization for intelligent administrative task automation.</li><li>Investigating chunking, indexing (KNN, HNSW), retrievers, and RAG variants to optimize long-context semantic retrieval.</li><li>Iteratively refining a production-grade RAG chatbot with enhanced agent routing and response control.</li></ul></div></div></div>
-                    <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 md:p-8"><div class="md:flex"><div class="md:flex-shrink-0"><div class="text-sm font-semibold text-blue-600 uppercase tracking-wide">May 2025 - Jul 2025</div></div><div class="mt-4 md:mt-0 md:ml-6"><h3 class="text-xl font-bold text-gray-900">Industrial and Functional AI Decision Analyst</h3><p class="text-md font-medium text-gray-700">Accenture</p><ul class="mt-4 list-disc list-inside text-gray-600 space-y-2"><li>Architected an AI-driven platform for personalized portfolio optimization and strategic market intelligence.</li><li>Developed a 3-tier asynchronous agentic system featuring validation-based self-healing and autonomous subsystems.</li><li>Engineered RAG sub-agents with vector DBs, finance APIs & bandit RL for risk-based recommendations.</li><li>Built a full-stack app with PowerBI dashboards, live candlesticks, & a thread-specific long-memory chatbot.</li></ul></div></div></div>
-                    <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 md:p-8"><div class="md:flex"><div class="md:flex-shrink-0"><div class="text-sm font-semibold text-blue-600 uppercase tracking-wide">Dec 2024 - Jan 2025</div></div><div class="mt-4 md:mt-0 md:ml-6"><h3 class="text-xl font-bold text-gray-900">ML Intern</h3><p class="text-md font-medium text-gray-700">Techconative.ai</p><ul class="mt-4 list-disc list-inside text-gray-600 space-y-2"><li>Developed semantic search for text, image & video embeddings using Chroma, Elasticsearch, and OpenSearch vector DBs.</li><li>Benchmarked Hugging Face & Transformer.js models; fine-tuned CLIP via contrastive learning for multimodal alignment.</li><li>Built FastAPI pipelines for parallel inference and architected a hierarchical agentic chatbot with Google Chat API integration.</li></ul></div></div></div>
-                    <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 md:p-8"><div class="md:flex"><div class="md:flex-shrink-0"><div class="text-sm font-semibold text-blue-600 uppercase tracking-wide">Dec 2023 - Jan 2024</div></div><div class="mt-4 md:mt-0 md:ml-6"><h3 class="text-xl font-bold text-gray-900">AI Intern</h3><p class="text-md font-medium text-gray-700">Ubud Technologies</p><ul class="mt-4 list-disc list-inside text-gray-600 space-y-2"><li>Implemented Image Segmentation with background removal, and a plug-and-play Diffusion model to design Virtual fitting rooms.</li><li>Exercised use of Generative Adversarial Networks (GANs), Stable Diffusion, ControlNet (pose estimation), LoRA, etc.</li></ul></div></div></div>
-                    <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 md:p-8"><div class="md:flex"><div class="md:flex-shrink-0"><div class="text-sm font-semibold text-blue-600 uppercase tracking-wide">May 2023 - Jul 2023</div></div><div class="mt-4 md:mt-0 md:ml-6"><h3 class="text-xl font-bold text-gray-900">AI Software Intern</h3><p class="text-md font-medium text-gray-700">HEYDAW Technologies</p><ul class="mt-4 list-disc list-inside text-gray-600 space-y-2"><li>Automated data workflows using GPT-3.5-turbo & fine-tuned GPT-4, enabling speech-prompt collaboration in Reaper Ops.</li><li>Authored 200+ tailored Python functions and optimized GPT-2 tokenization for scalable NLP and decision-making pipelines.</li></ul></div></div></div>
-                </div>
-                <h2 class="text-3xl font-bold text-gray-800 mt-16 mb-8">Research &amp; Club Experience</h2>
-                <div class="space-y-8">
-                    <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 md:p-8">
-                      <div class="md:flex">
-                        <div class="md:flex-shrink-0">
-                          <div class="text-sm font-semibold text-blue-600 uppercase tracking-wide">May 2023 - Mar 2024</div>
-                        </div>
-                        <div class="mt-4 md:mt-0 md:ml-6">
-                          <h3 class="text-xl font-bold text-gray-900">DeepFake Detection</h3>
-                          <p class="text-md font-medium text-gray-700">CFI AI Club, Project Member</p>
-                          <ul class="mt-4 list-disc list-inside text-gray-600 space-y-2">
-                            <li>Developed a strong DeepFake Detection Model using CrossViT and achieved 94.8% accuracy on DFDC Dataset.</li>
-                            <li>Built Diffusion-based video generator, Keyframe Extraction, SeqFake Detection & Object-Lane Detection for video detection.</li>
-                            <li>Developed a multimodal DeepFake detection model that integrates audio & frame-wise comparison to identify fake videos.</li>
-                          </ul>
-                      
-                          <!-- GitHub Buttons -->
-                          <div class="mt-6 flex flex-wrap gap-3">
-                            <a href="https://github.com/SanjeevM2004/KeyframeExtraction" 
-                               target="_blank" 
-                               rel="noopener noreferrer" 
-                               class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gray-800 hover:bg-gray-900">
-                              Keyframe Extraction
-                            </a>
-                            <a href="https://github.com/SanjeevM2004/ImageDetection" 
-                               target="_blank" 
-                               rel="noopener noreferrer" 
-                               class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gray-800 hover:bg-gray-900">
-                              Object-Lane Detection
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 md:p-8">
-                      <div class="md:flex">
-                        <div class="md:flex-shrink-0">
-                          <div class="text-sm font-semibold text-blue-600 uppercase tracking-wide">May 2023 - Mar 2024</div>
-                        </div>
-                        <div class="mt-4 md:mt-0 md:ml-6">
-                          <h3 class="text-xl font-bold text-gray-900">Adobe Behaviour Simulation Challenge</h3>
-                          <p class="text-md font-medium text-gray-700">Inter IIT 12.0, AI Contingent Member</p>
-                          <ul class="mt-4 list-disc list-inside text-gray-600 space-y-2">
-                            <li>
-                              Secured top spots in kaggle hackathons for contingent selections (Key-point Detection, Doodle Detection). - <a href="https://www.kaggle.com/sanjeevmbe21b034" 
-                                 target="_blank" 
-                                 rel="noopener noreferrer" 
-                                 class="text-blue-600 hover:underline">
-                                Kaggle Profile
-                              </a>
-                            </li>
-                            <li>
-                              Built Bertweet classifier & multimodal LLM pipeline (Flan-T5, Falcon); achieved RMSE 4397 with RoBERTa + ViT.
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                    
-                    <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 md:p-8">
-                      <div class="md:flex">
-                        <div class="md:flex-shrink-0">
-                          <div class="text-sm font-semibold text-blue-600 uppercase tracking-wide">Aug 2022 - Mar 2023</div>
-                        </div>
-                        <div class="mt-4 md:mt-0 md:ml-6">
-                          <h3 class="text-xl font-bold text-gray-900">Blockchain & Full Stack Development</h3>
-                          <p class="text-md font-medium text-gray-700">CFP WebOps & Blockchain Club, Project Member</p>
-                          <ul class="mt-4 list-disc list-inside text-gray-600 space-y-2">
-                            <li>Implemented Solidity contracts for crowdfunding; Used crypto wallets (MetaMask) for raw material transactions on our App.</li>
-                            <li>Built React.js applications, including a Movie Browser using Movie Database API.</li>
-                          </ul>
-                      
-                          <!-- GitHub Buttons -->
-                          <div class="mt-6 flex flex-wrap gap-3">
-                            <a href="https://github.com/SanjeevM2004/Moviebrowser.git" 
-                               target="_blank" 
-                               rel="noopener noreferrer" 
-                               class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gray-800 hover:bg-gray-900">
-                              Movie Browser App
-                            </a>
-                            <a href="https://github.com/MaqureTeamProject/MaqureProject.git" 
-                               target="_blank" 
-                               rel="noopener noreferrer" 
-                               class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gray-800 hover:bg-gray-900">
-                              The DApp
-                            </a>
-                            <a href="https://github.com/SanjeevM2004/Blockchain_crowdfunding.git" 
-                               target="_blank" 
-                               rel="noopener noreferrer" 
-                               class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gray-800 hover:bg-gray-900">
-                              Crowdfunding Code
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Page Section -->
-        <section id="projects-page" class="page-section">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                <h2 class="text-3xl font-bold text-gray-800 mb-8">Course Projects</h2>
-                <div class="grid gap-8 md:grid-cols-2">
-                    <div class="bg-white rounded-xl shadow-md p-6 md:p-8 flex flex-col"><div class="flex-grow"><p class="text-sm font-semibold text-blue-600">Optimization Methods in Computer Vision (CS6777)</p><h3 class="text-xl font-bold text-gray-900 mt-1">Image Restoration using SwinIR</h3><p class="mt-3 text-gray-600">Developed a SwinIR model to address image restoration tasks, modifying the structure to enhance performance. Achieved PSNR of 15.86 and SSIM of 0.28 on a combined dataset.</p></div><div class="mt-6 flex space-x-4"><a href="https://github.com/SanjeevM2004/Image_restoration/tree/main" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gray-800 hover:bg-gray-900">GitHub</a><a href="https://github.com/SanjeevM2004/Image_restoration/blob/main/report/CS6777_SANJEEV_M_BE21B034_TPA_REPORT%20(1).pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">Report</a></div></div>
-                    <div class="bg-white rounded-xl shadow-md p-6 md:p-8 flex flex-col"><div class="flex-grow"><p class="text-sm font-semibold text-blue-600">Multi Armed Bandits (CS6046)</p><h3 class="text-xl font-bold text-gray-900 mt-1">Reproduced Multi Armed Bandits with Abstention</h3><p class="mt-3 text-gray-600">Simulated fixed-regret & fixed-reward abstention-aware algorithms with benchmarking.</p></div><div class="mt-6 flex space-x-4"><a href="https://github.com/SanjeevM2004/Multi_Armed_Bandits_with_Abstention.git" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gray-800 hover:bg-gray-900">GitHub</a><a href="https://github.com/SanjeevM2004/Multi_Armed_Bandits_with_Abstention/blob/main/MABwAbstention.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">Report</a></div></div>
-                    <div class="bg-white rounded-xl shadow-md p-6 md:p-8 flex flex-col"><div class="flex-grow"><p class="text-sm font-semibold text-blue-600">Natural Language Processing (CS6370)</p><h3 class="text-xl font-bold text-gray-900 mt-1">Bridging Lexical and Semantic Gaps in IR</h3><p class="mt-3 text-gray-600">Explored lexical and semantic IR models on the Cranfield dataset and benchmarked them using different metrics.</p></div><div class="mt-6 flex space-x-4"><a href="https://github.com/Jaanav-Mathavan/NLP.git" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gray-800 hover:bg-gray-900">GitHub</a><a href="https://github.com/Jaanav-Mathavan/NLP/blob/main/NLP_Project_Report.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">Report</a></div></div>
-                    <div class="bg-white rounded-xl shadow-md p-6 md:p-8 flex flex-col"><div class="flex-grow"><p class="text-sm font-semibold text-blue-600">Analytical Interpretation of Biological Data (BT3041)</p><h3 class="text-xl font-bold text-gray-900 mt-1">AMP vs Non-AMP Sequence Prediction</h3><p class="mt-3 text-gray-600">Built a 61K-sequence AMP dataset from UniProt/APD; extracted descriptors via ProPy and trained models with r² up to 0.9. Containerized the pipeline using Docker and developed a Streamlit based AMP predictor.</p></div><div class="mt-6 flex space-x-4"><a href="https://github.com/BT3041-TP-Report-Team-7/BT3041-TPA-AMP.git" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gray-800 hover:bg-gray-900">GitHub</a><a href="https://github.com/BT3041-TP-Report-Team-7/BT3041-TPA-AMP/blob/main/report/BT3041_Group7_Report.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">Report</a></div></div>
-                    <div class="bg-white rounded-xl shadow-md p-6 md:p-8 flex flex-col">
-                      <div class="flex-grow">
-                        <p class="text-sm font-semibold text-blue-600">DSA in Biology (BT3051)</p>
-                        <h3 class="text-xl font-bold text-gray-900 mt-1">Data Structures & Advanced Problem Solving</h3>
-                        <p class="mt-3 text-gray-600">
-                          Developed Two-player Tic Tac Toe, Snakegame & Sudoku; Solved 200+ Leetcode problems, Completed programming club Summer Camp.
-                        </p>
-                      </div>
-                  
-                      <!-- Project Links -->
-                      <div class="mt-6 flex flex-wrap gap-3">
-                        <a href="https://github.com/SanjeevM2004/DSA_projects/tree/main/TicTacToe" target="_blank" rel="noopener noreferrer" 
-                           class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gray-800 hover:bg-gray-900">
-                          Tic Tac Toe
-                        </a>
-                        <a href="https://github.com/SanjeevM2004/DSA_projects/tree/main/Snakegame" target="_blank" rel="noopener noreferrer" 
-                           class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gray-800 hover:bg-gray-900">
-                          Snakegame
-                        </a>
-                        <a href="https://github.com/SanjeevM2004/DSA_projects/tree/main/Sudoku" target="_blank" rel="noopener noreferrer" 
-                           class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gray-800 hover:bg-gray-900">
-                          Sudoku
-                        </a>
-                      </div>
-                    </div>
-                    <!-- AI-Powered Healthcare Intelligence & Pharmacovigilance Platform -->
-                    <div class="bg-white rounded-xl shadow-md p-6 md:p-8 flex flex-col">
-                      <div class="flex-grow">
-                        <p class="text-sm font-semibold text-blue-600">Nexus AI/ML and SynapticX Hackathon</p>
-                        <h3 class="text-xl font-bold text-gray-900 mt-1">AI-Powered Healthcare Intelligence & Pharmacovigilance Platform</h3>
-                        <p class="mt-3 text-gray-600">
-                          Developed an AI-driven healthcare ecosystem integrating medical query resolution, regulatory drug data, Graphiti knowledge graphs, simulated social-signal monitoring for context-aware assistance and pharmacovigilance risk detection through dashboard analytics. 
-                        </p>
-                      </div>
-                      <div class="mt-6 flex flex-wrap gap-3">
-                        <a href="https://github.com/SanjeevM2004/Healthcare_Advisor_App" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gray-800 hover:bg-gray-900">
-                          GitHub
-                        </a>
-                      </div>
-                    </div>
-                    
-                    
-                    <!-- Spotify Recommendation -->
-                    <div class="bg-white rounded-xl shadow-md p-6 md:p-8 flex flex-col">
-                      <div class="flex-grow">
-                        <p class="text-sm font-semibold text-blue-600">Music Personalization</p>
-                        <h3 class="text-xl font-bold text-gray-900 mt-1">Spotify Recommendation System</h3>
-                        <p class="mt-3 text-gray-600">
-                          Designed a recommendation system leveraging Spotify track features and collaborative filtering for personalized playlists.
-                        </p>
-                      </div>
-                      <div class="mt-6 flex flex-wrap gap-3">
-                        <a href="https://github.com/SanjeevM2004/Spotify_recommendation" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gray-800 hover:bg-gray-900">
-                          GitHub
-                        </a>
-                      </div>
-                    </div>
-                    
-                    <!-- Movie Recommender -->
-                    <div class="bg-white rounded-xl shadow-md p-6 md:p-8 flex flex-col">
-                      <div class="flex-grow">
-                        <p class="text-sm font-semibold text-blue-600">Content-Based Filtering</p>
-                        <h3 class="text-xl font-bold text-gray-900 mt-1">Movie Recommender</h3>
-                        <p class="mt-3 text-gray-600">
-                          Developed a content-based movie recommendation engine using metadata features and similarity scoring.
-                        </p>
-                      </div>
-                      <div class="mt-6 flex flex-wrap gap-3">
-                        <a href="https://github.com/SanjeevM2004/Movie_recommender" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gray-800 hover:bg-gray-900">
-                          GitHub
-                        </a>
-                      </div>
-                    </div>
-                    
-                    <!-- Keyframe Extraction -->
-                    <div class="bg-white rounded-xl shadow-md p-6 md:p-8 flex flex-col">
-                      <div class="flex-grow">
-                        <p class="text-sm font-semibold text-blue-600">Video Processing</p>
-                        <h3 class="text-xl font-bold text-gray-900 mt-1">Keyframe Extraction</h3>
-                        <p class="mt-3 text-gray-600">
-                          Implemented a video processing tool for extracting keyframes using scene change detection and histogram analysis.
-                        </p>
-                      </div>
-                      <div class="mt-6 flex flex-wrap gap-3">
-                        <a href="https://github.com/SanjeevM2004/KeyframeExtraction" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gray-800 hover:bg-gray-900">
-                          GitHub
-                        </a>
-                      </div>
-                    </div>
-                    
-                    <!-- Movie Browser -->
-                    <div class="bg-white rounded-xl shadow-md p-6 md:p-8 flex flex-col">
-                      <div class="flex-grow">
-                        <p class="text-sm font-semibold text-blue-600">Web Application</p>
-                        <h3 class="text-xl font-bold text-gray-900 mt-1">Movie Browser</h3>
-                        <p class="mt-3 text-gray-600">
-                          Created a React.js web app using The Movie Database API to search, browse, and view detailed movie information.
-                        </p>
-                      </div>
-                      <div class="mt-6 flex flex-wrap gap-3">
-                        <a href="https://github.com/SanjeevM2004/Moviebrowser" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gray-800 hover:bg-gray-900">
-                          GitHub
-                        </a>
-                      </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Publication Page Section -->
-        <section id="publication-page" class="page-section">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                <h2 class="text-3xl font-bold text-gray-800 mb-8">Publications</h2>
-                <div class="space-y-8">
-  <article class="bg-white rounded-xl shadow-md p-6 md:p-8 pub" id="mpmnca">
-    <h3>MP-MNCA: Morphology-Prior Masked Neighbor Cross-Attention for Efficient Spatial Domain Identification</h3>
-    <p class="authors"><b>Sanjeev Manivannan*</b>, Sidharthan Sivacoumar Chitra* (*equal contribution)</p>
-    <p class="venue">arXiv preprint, 2026. WACV 2027 submission</p>
-    <p class="sum">A self-supervised framework for spatial transcriptomics that keeps the full 3,000-dimensional gene representation and uses tissue morphology as a continuous attention prior. Across 12 human DLPFC sections it reaches coherent domains in substantially fewer epochs, with the highest mean refined NMI (0.657 vs. 0.640 for STAIG) and comparable mean peak refined ARI (0.546 vs. 0.549).</p>
-    <figure><div class="player" id="player">
-      <div class="cols" aria-hidden="true"><span>Ground truth</span><span>STAIG</span><span>GraphST</span><span>MuCoST</span><b>MP-MNCA</b></div>
-      <div class="frames">
-        <img class="on" src="assets/papers/mpmnca-epoch-10.webp" alt="Spatial domain predictions at epoch 10" data-e="10">
-        <img src="assets/papers/mpmnca-epoch-20.webp" alt="Spatial domain predictions at epoch 20" data-e="20">
-        <img src="assets/papers/mpmnca-epoch-50.webp" alt="Spatial domain predictions at epoch 50" data-e="50">
-        <img src="assets/papers/mpmnca-epoch-100.webp" alt="Spatial domain predictions at epoch 100" data-e="100">
-        <img src="assets/papers/mpmnca-epoch-200.webp" alt="Spatial domain predictions at epoch 200" data-e="200">
+  <!-- Header -->
+  <header class="top" id="top">
+    <div class="wrap">
+      <a class="brand" href="#hero" aria-label="Sanjeev Manivannan, back to top"><span class="mark" aria-hidden="true">SM</span><span>Sanjeev M</span></a>
+      <nav class="nav" id="nav" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#resume">Resume</a>
+      </nav>
+      <div class="tools">
+        <button class="icon-btn" id="open-palette" type="button" aria-label="Search the site (Ctrl+K)">
+          <svg aria-hidden="true"><use href="#i-search"/></svg><kbd class="pk-hint">Ctrl K</kbd>
+        </button>
+        <button class="icon-btn" id="theme" type="button" aria-label="Toggle light and dark theme">
+          <svg class="theme-dark" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+          <svg class="theme-light" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 17a5 5 0 100-10 5 5 0 000 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
-      <div class="ctl"><button class="play" type="button">Play</button></div>
     </div>
-    <figcaption>Training progress on DLPFC section 151507: predictions at epochs 10, 20, 50, 100 and 200 (paper, Figure 3).</figcaption></figure>
-    <div class="acts"><a href="https://arxiv.org/abs/2610.16212" target="_blank" rel="noopener">arXiv</a><a href="https://arxiv.org/pdf/2610.16212" target="_blank" rel="noopener">PDF</a></div>
-    <details><summary>BibTeX</summary><pre>@article{chitra2026mpmnca,
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <div class="wrap">
+        <div>
+          <span class="now reveal"><span class="pulse" aria-hidden="true"></span>MS Computer Science · NYU Courant</span>
+          <h1 class="reveal" style="--d:.05s">Sanjeev<br><span class="grad">Manivannan</span></h1>
+          <p class="lede reveal" style="--d:.12s">I study how machines learn <b>representations</b> that make <b>decisions</b> and generalize, and I build <b>agentic systems</b> that stay fast as they get complex.</p>
+          <div class="cta reveal" style="--d:.18s">
+            <a class="btn primary" href="#research">See the research</a>
+            <a class="btn" href="SanjeevM_ML_Engineer.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-doc"/></svg>Resume</a>
+          </div>
+          <div class="socials reveal" style="--d:.24s">
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sanjeev.manivannan@gmail.com" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
+            <a href="https://scholar.google.com/citations?user=QOOM9V4AAAAJ" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-scholar"/></svg>Scholar</a>
+            <a href="https://github.com/SanjeevM2004" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+            <a href="http://www.linkedin.com/in/sanjeevmtechprophecy" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="stage" id="stage">
+          <canvas id="manifold" role="img" aria-label="Interactive 3D point cloud that morphs between random noise, a Swiss-roll manifold and its unrolled two-dimensional embedding"></canvas>
+          <span class="stage-hint" aria-hidden="true">drag to rotate</span>
+          <div class="stage-ui">
+            <div class="seg" role="group" aria-label="Point cloud view">
+              <button type="button" data-mode="noise" aria-pressed="false">Raw data</button>
+              <button type="button" data-mode="roll" aria-pressed="false">Manifold</button>
+              <button type="button" data-mode="flat" aria-pressed="false">Embedding</button>
+            </div>
+            <p class="stage-cap" id="stage-cap" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about" aria-labelledby="about-h">
+      <div class="wrap about">
+        <div class="portrait reveal"><img src="assets/profile.webp" width="800" height="800" alt="Portrait of Sanjeev Manivannan"></div>
+        <div>
+          <div class="section-head reveal" style="margin-bottom:1.5rem">
+            <span class="eyebrow">About</span>
+            <h2 id="about-h">From biology to the geometry of learning.</h2>
+          </div>
+          <div class="prose reveal" style="--d:.06s">
+            <p>I am an AI researcher drawn to questions I cannot leave unexplored, with intuition shaping my hypotheses and curiosity sustaining the work of testing them. My focus is <strong>representation learning, decision-making, and generalization</strong>: building efficient AI systems grounded in mathematics and engineering.</p>
+            <p>I hold a <strong>BTech in Biological Engineering</strong>, an <strong>MTech in Computational Biology</strong>, and a minor in AI and ML from <strong>IIT Madras</strong>. Modelling living systems is where my interest in world models began. I am now an MS student in Computer Science at the <strong>Courant Institute, New York University</strong>.</p>
+          </div>
+          <div class="stats reveal" style="--d:.12s">
+            <div class="stat"><b data-count="5">5</b><span>research papers</span></div>
+            <div class="stat"><b data-count="4">4</b><span>as first author</span></div>
+            <div class="stat"><b data-count="5">5</b><span>industry roles in ML and AI</span></div>
+            <div class="stat"><b>#1</b><span>of 9,600 at Accenture Strategy Connect</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research -->
+    <section class="section" id="research" aria-labelledby="research-h">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Research</span>
+          <h2 id="research-h">Three threads, one question: what makes a representation useful?</h2>
+          <p>Papers at ICML, ECCV and ICLR workshops, plus a WACV submission. Pick a thread to filter the papers.</p>
+        </div>
+
+        <div class="threads" role="group" aria-label="Filter papers by research thread">
+          <button type="button" class="card tilt thread t-rep reveal" data-filter="rep" aria-pressed="false">
+            <span class="row"><span class="num">01</span><span class="chip"><span data-n="rep">3</span>&nbsp;papers</span></span>
+            <h3><span class="dot" aria-hidden="true"></span>Representations &amp; geometry</h3>
+            <p>Self-supervised and manifold-aware learning: SPD geometry for EEG, StyleGAN latent spaces, morphology-guided attention for spatial transcriptomics.</p>
+          </button>
+          <button type="button" class="card tilt thread t-dec reveal" style="--d:.06s" data-filter="dec" aria-pressed="false">
+            <span class="row"><span class="num">02</span><span class="chip"><span data-n="dec">1</span>&nbsp;paper</span></span>
+            <h3><span class="dot" aria-hidden="true"></span>Decision-making &amp; RL</h3>
+            <p>Second-order policy optimization with stable, efficient Hessian-vector updates. World models and long-horizon reasoning.</p>
+          </button>
+          <button type="button" class="card tilt thread t-agt reveal" style="--d:.12s" data-filter="agt" aria-pressed="false">
+            <span class="row"><span class="num">03</span><span class="chip"><span data-n="agt">1</span>&nbsp;paper</span></span>
+            <h3><span class="dot" aria-hidden="true"></span>Agentic systems</h3>
+            <p>Human-steerable multi-agent deliberation over evolving decision graphs, where edits propagate only where they matter.</p>
+          </button>
+        </div>
+
+        <div class="filters" id="pub-filters" role="group" aria-label="Paper filter">
+          <span>Showing</span>
+          <button type="button" data-filter="all" aria-pressed="true">All papers</button>
+          <button type="button" data-filter="rep" aria-pressed="false">Representations</button>
+          <button type="button" data-filter="dec" aria-pressed="false">Decision-making</button>
+          <button type="button" data-filter="agt" aria-pressed="false">Agents</button>
+        </div>
+
+        <div class="pubs" id="pubs">
+          <!-- MP-MNCA (featured) -->
+          <article class="card pub featured reveal" id="mpmnca" data-tags="rep">
+            <figure class="player" id="player">
+              <div class="cols" aria-hidden="true"><span>Ground truth</span><span>STAIG</span><span>GraphST</span><span>MuCoST</span><b>MP-MNCA</b></div>
+              <div class="frames">
+                <img class="on" src="assets/papers/mpmnca-epoch-10.webp" width="1000" height="196" alt="Spatial domain predictions at epoch 10" data-e="10">
+                <img src="assets/papers/mpmnca-epoch-20.webp" width="1000" height="196" alt="Spatial domain predictions at epoch 20" data-e="20" loading="lazy">
+                <img src="assets/papers/mpmnca-epoch-50.webp" width="1000" height="196" alt="Spatial domain predictions at epoch 50" data-e="50" loading="lazy">
+                <img src="assets/papers/mpmnca-epoch-100.webp" width="1000" height="196" alt="Spatial domain predictions at epoch 100" data-e="100" loading="lazy">
+                <img src="assets/papers/mpmnca-epoch-200.webp" width="1000" height="196" alt="Spatial domain predictions at epoch 200" data-e="200" loading="lazy">
+              </div>
+              <div class="scrub">
+                <button class="play" type="button" aria-label="Pause"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+                <div class="track" role="group" aria-label="Training epoch"></div>
+              </div>
+              <figcaption class="cap">Training progress on DLPFC section 151507. MP-MNCA reaches coherent cortical layers in far fewer epochs (paper, Figure 3).</figcaption>
+            </figure>
+            <div class="body">
+              <div class="meta"><span class="chip t-rep"><span class="dot"></span>Representations</span><span class="badge">Featured</span></div>
+              <p class="venue">arXiv preprint, 2026 · WACV 2027 submission</p>
+              <h3>MP-MNCA: Morphology-Prior Masked Neighbor Cross-Attention for Efficient Spatial Domain Identification</h3>
+              <p class="authors"><b>Sanjeev Manivannan*</b>, Sidharthan Sivacoumar Chitra* <span>(*equal contribution)</span></p>
+              <p class="sum">A self-supervised framework for spatial transcriptomics that keeps the full 3,000-dimensional gene representation and uses tissue morphology as a continuous attention prior. Across 12 human DLPFC sections it reaches coherent domains in substantially fewer epochs, with the highest mean refined NMI (0.657 vs. 0.640 for STAIG) and comparable mean peak refined ARI (0.546 vs. 0.549).</p>
+              <div class="acts">
+                <a class="go" href="https://arxiv.org/abs/2610.16212" target="_blank" rel="noopener">arXiv<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a href="https://arxiv.org/pdf/2610.16212" target="_blank" rel="noopener">PDF</a>
+                <button type="button" class="bib-btn" aria-expanded="false"><svg aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</button>
+              </div>
+              <div class="bib"><pre>@article{chitra2026mpmnca,
   title   = {MP-MNCA: Morphology-Prior Masked Neighbor Cross-Attention for Efficient Spatial Domain Identification},
   author  = {Chitra, Sidharthan Sivacoumar and Manivannan, Sanjeev},
   journal = {arXiv preprint arXiv:2610.16212},
   year    = {2026}
-}</pre></details>
-  </article>
-  <article class="bg-white rounded-xl shadow-md p-6 md:p-8 pub split" id="boardroom">
-    <div>
-      <figure><button class="zoom" type="button"><img loading="lazy" width="1500" height="1000" src="assets/papers/boardroom-overview.webp" alt="BoardroomAI overview diagram"></button><figcaption>Confirmed human edits propagate through dependencies and reactivate only the relevant specialists.</figcaption></figure>
-    </div>
-    <div>
-      <h3>BoardroomAI: Dependency-Aware Human-Steerable Multi-Agent Deliberation through Evolving Decision Graphs</h3>
-      <p class="authors"><b>Sanjeev Manivannan</b></p>
-      <p class="venue">AI CoCreate Workshop, ECCV 2026</p>
-      <p class="sum">Treats the human as a persistent participant in multi-agent deliberation. Decisions live in a typed dependency graph, interventions compile to explicit graph updates, and only affected specialists are reactivated. Across 600 synthetic decision-DAG interventions, propagation matched exhaustive impact computation while inspecting only 14.59% of nodes.</p>
-      <div class="acts"><a href="https://arxiv.org/abs/2608.13046" target="_blank" rel="noopener">arXiv</a><a href="https://arxiv.org/pdf/2608.13046" target="_blank" rel="noopener">PDF</a></div>
-      <details><summary>BibTeX</summary><pre>@article{manivannan2026boardroomai,
+}</pre></div>
+            </div>
+          </article>
+
+          <!-- BoardroomAI -->
+          <article class="card tilt pub reveal" id="boardroom" data-tags="agt">
+            <button class="fig" type="button" data-zoom aria-label="Enlarge figure: BoardroomAI overview">
+              <img loading="lazy" width="1500" height="1000" src="assets/papers/boardroom-overview.webp" alt="BoardroomAI overview diagram: confirmed human edits propagate through dependencies and reactivate only the relevant specialists">
+              <span class="zoom-ico" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+            </button>
+            <div class="body">
+              <div class="meta"><span class="chip t-agt"><span class="dot"></span>Agents</span></div>
+              <p class="venue">AI CoCreate Workshop · ECCV 2026</p>
+              <h3>BoardroomAI: Dependency-Aware Human-Steerable Multi-Agent Deliberation through Evolving Decision Graphs</h3>
+              <p class="authors"><b>Sanjeev Manivannan</b></p>
+              <p class="sum">Treats the human as a persistent participant in multi-agent deliberation. Decisions live in a typed dependency graph, interventions compile to explicit graph updates, and only affected specialists are reactivated. Across 600 synthetic decision-DAG interventions, propagation matched exhaustive impact computation while inspecting only 14.59% of nodes.</p>
+              <div class="acts">
+                <a class="go" href="#demo">Try the demo<svg aria-hidden="true"><use href="#i-down"/></svg></a>
+                <a href="https://arxiv.org/abs/2608.13046" target="_blank" rel="noopener">arXiv</a>
+                <a href="https://arxiv.org/pdf/2608.13046" target="_blank" rel="noopener">PDF</a>
+                <button type="button" class="bib-btn" aria-expanded="false"><svg aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</button>
+              </div>
+              <div class="bib"><pre>@article{manivannan2026boardroomai,
   title   = {BoardroomAI: Dependency-Aware Human-Steerable Multi-Agent Deliberation through Evolving Decision Graphs},
   author  = {Manivannan, Sanjeev},
   journal = {arXiv preprint arXiv:2608.13046},
   year    = {2026}
-}</pre></details>
-    </div>
-  </article>
-  <article class="bg-white rounded-xl shadow-md p-6 md:p-8 pub split" id="sottac">
-    <figure><button class="zoom" type="button"><img loading="lazy" width="1500" height="1198" src="assets/papers/sottac-benchmarks.webp" alt="Reward curves on CartPole, LunarLander, Reacher and Humanoid"></button><figcaption>Benchmarks on CartPole, LunarLander, Reacher and Humanoid.</figcaption></figure>
-    <div>
-      <h3>Second-Order Actor-Critic Methods for Discounted MDPs via Policy Hessian Decomposition</h3>
-      <p class="authors"><b>Sanjeev Manivannan</b>, Shuban V</p>
-      <p class="venue">DEMO Workshop (Decision-making from Offline Datasets to Online Adaptation), ICML 2026</p>
-      <p class="sum">Second-order actor-critic methods via Hessian decomposition and Hessian-vector products. A two-timescale analysis justifies treating the critic as quasi-stationary during actor updates, giving a computationally efficient and stable second-order update.</p>
-      <div class="acts"><a href="https://openreview.net/pdf?id=ESimh9oGmZ" target="_blank" rel="noopener">Paper</a><a href="https://arxiv.org/abs/2605.14982" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/SanjeevM2004/SOTTAC" target="_blank" rel="noopener">Code</a></div>
-      <details><summary>BibTeX</summary><pre>@article{manivannan2026sottac,
+}</pre></div>
+            </div>
+          </article>
+
+          <!-- SOTTAC -->
+          <article class="card tilt pub reveal" style="--d:.06s" id="sottac" data-tags="dec">
+            <button class="fig" type="button" data-zoom aria-label="Enlarge figure: reward curves">
+              <img loading="lazy" width="1500" height="1198" src="assets/papers/sottac-benchmarks.webp" alt="Reward curves on CartPole, LunarLander, Reacher and Humanoid">
+              <span class="zoom-ico" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+            </button>
+            <div class="body">
+              <div class="meta"><span class="chip t-dec"><span class="dot"></span>Decision-making</span></div>
+              <p class="venue">DEMO Workshop · ICML 2026</p>
+              <h3>Second-Order Actor-Critic Methods for Discounted MDPs via Policy Hessian Decomposition</h3>
+              <p class="authors"><b>Sanjeev Manivannan</b>, Shuban V</p>
+              <p class="sum">Second-order actor-critic methods via Hessian decomposition and Hessian-vector products. A two-timescale analysis justifies treating the critic as quasi-stationary during actor updates, giving a computationally efficient and stable second-order update.</p>
+              <div class="acts">
+                <a class="go" href="https://openreview.net/pdf?id=ESimh9oGmZ" target="_blank" rel="noopener">Paper<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a href="https://arxiv.org/abs/2605.14982" target="_blank" rel="noopener">arXiv</a>
+                <a href="https://github.com/SanjeevM2004/SOTTAC" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>Code</a>
+                <button type="button" class="bib-btn" aria-expanded="false"><svg aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</button>
+              </div>
+              <div class="bib"><pre>@article{manivannan2026sottac,
   title   = {Second-Order Actor-Critic Methods for Discounted MDPs via Policy Hessian Decomposition},
   author  = {Manivannan, Sanjeev and V, Shuban},
   journal = {arXiv preprint arXiv:2605.14982},
   year    = {2026}
-}</pre></details>
-    </div>
-  </article>
-  <article class="bg-white rounded-xl shadow-md p-6 md:p-8 pub split" id="gadcn">
-    <figure><button class="zoom" type="button"><img loading="lazy" width="1800" height="480" src="assets/papers/gadcn-ddct-unet.webp" alt="DDCT-UNet architecture diagram"></button><figcaption>DDCT-UNet pre-aligner with log-Euclidean skip merges.</figcaption></figure>
-    <div>
-      <h3>Geometry-Aware Deep Congruence Networks for Manifold Learning in Cross-Subject Motor Imagery</h3>
-      <p class="authors"><b>Sanjeev Manivannan</b>, Chandra Shekar Lakshminarayan</p>
-      <p class="venue">arXiv preprint, 2025. Dual Degree Project</p>
-      <p class="sum">Manifold learning frameworks (DCT, DLDCT and DDCT-UNet) on SPD covariance matrices that address cross-subject variability in motor-imagery EEG by aligning centroid, dispersion and orientation. Consistent 2–3% gains in transductive cross-subject decoding accuracy.</p>
-      <div class="acts"><a href="https://arxiv.org/abs/2511.18940" target="_blank" rel="noopener">arXiv</a><a href="https://arxiv.org/pdf/2511.18940" target="_blank" rel="noopener">PDF</a><a href="https://github.com/SanjeevM2004/EEG_research" target="_blank" rel="noopener">Code</a></div>
-      <details><summary>BibTeX</summary><pre>@article{manivannan2025geometry,
+}</pre></div>
+            </div>
+          </article>
+
+          <!-- GADCN -->
+          <article class="card tilt pub reveal" id="gadcn" data-tags="rep">
+            <button class="fig" type="button" data-zoom aria-label="Enlarge figure: DDCT-UNet architecture">
+              <img loading="lazy" width="1800" height="480" src="assets/papers/gadcn-ddct-unet.webp" alt="DDCT-UNet pre-aligner with log-Euclidean skip merges">
+              <span class="zoom-ico" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+            </button>
+            <div class="body">
+              <div class="meta"><span class="chip t-rep"><span class="dot"></span>Representations</span></div>
+              <p class="venue">arXiv preprint, 2025 · Dual Degree Project</p>
+              <h3>Geometry-Aware Deep Congruence Networks for Manifold Learning in Cross-Subject Motor Imagery</h3>
+              <p class="authors"><b>Sanjeev Manivannan</b>, Chandra Shekar Lakshminarayan</p>
+              <p class="sum">Manifold learning frameworks (DCT, DLDCT and DDCT-UNet) on SPD covariance matrices that address cross-subject variability in motor-imagery EEG by aligning centroid, dispersion and orientation. Consistent 2–3% gains in transductive cross-subject decoding accuracy.</p>
+              <div class="acts">
+                <a class="go" href="https://arxiv.org/abs/2511.18940" target="_blank" rel="noopener">arXiv<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a href="https://arxiv.org/pdf/2511.18940" target="_blank" rel="noopener">PDF</a>
+                <a href="https://github.com/SanjeevM2004/EEG_research" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>Code</a>
+                <button type="button" class="bib-btn" aria-expanded="false"><svg aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</button>
+              </div>
+              <div class="bib"><pre>@article{manivannan2025geometry,
   title   = {Geometry-Aware Deep Congruence Networks for Manifold Learning in Cross-Subject Motor Imagery},
   author  = {Manivannan, Sanjeev and Lakshminarayan, Chandra Shekar},
   journal = {arXiv preprint arXiv:2511.18940},
   year    = {2025}
-}</pre></details>
-    </div>
-  </article>
-  <article class="bg-white rounded-xl shadow-md p-6 md:p-8 pub split" id="deepfake">
-    <div>
-      <figure><button class="zoom" type="button"><img loading="lazy" src="assets/papers/deepfake-latent.webp" alt="PCA of real and synthetic faces in pixel space and W+ space"></button><figcaption>Real (blue) and synthetic (red) faces in pixel space and W+ space.</figcaption></figure>
-    </div>
-    <div>
-      <h3>Learning Self-Supervised Style Representations for Detecting AI-Generated Faces</h3>
-      <p class="authors">Tharun Anand, <b>Sanjeev Manivannan</b>, Siva Sankar S, Kaushik Mitra</p>
-      <p class="venue">1st GenAI Watermarking Workshop, ICLR 2025, Singapore</p>
-      <p class="sum">A self-supervised deepfake detector that learns the style distribution of authentic faces in StyleGAN’s latent space, then flags deviations. Over 93% accuracy across multiple generative datasets, with strong generalization to unseen generators.</p>
-      <div class="acts"><a href="https://openreview.net/pdf?id=yXKnzFxNWK" target="_blank" rel="noopener">Paper</a><a href="https://drive.google.com/file/d/1H2vOZue8l820ateTlta_60lle1qUFMWp/view?usp=sharing" target="_blank" rel="noopener">Poster</a></div>
-      <details><summary>BibTeX</summary><pre>@inproceedings{anand2025style,
+}</pre></div>
+            </div>
+          </article>
+
+          <!-- Deepfake -->
+          <article class="card tilt pub reveal" style="--d:.06s" id="deepfake" data-tags="rep">
+            <button class="fig" type="button" data-zoom aria-label="Enlarge figure: real and synthetic faces in latent space">
+              <img loading="lazy" width="1025" height="408" src="assets/papers/deepfake-latent.webp" alt="PCA of real (blue) and synthetic (red) faces in pixel space and W+ space">
+              <span class="zoom-ico" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+            </button>
+            <div class="body">
+              <div class="meta"><span class="chip t-rep"><span class="dot"></span>Representations</span></div>
+              <p class="venue">GenAI Watermarking Workshop · ICLR 2025, Singapore</p>
+              <h3>Learning Self-Supervised Style Representations for Detecting AI-Generated Faces</h3>
+              <p class="authors">Tharun Anand, <b>Sanjeev Manivannan</b>, Siva Sankar S, Kaushik Mitra</p>
+              <p class="sum">A self-supervised deepfake detector that learns the style distribution of authentic faces in StyleGAN’s latent space, then flags deviations. Over 93% accuracy across multiple generative datasets, with strong generalization to unseen generators.</p>
+              <div class="acts">
+                <a class="go" href="https://openreview.net/pdf?id=yXKnzFxNWK" target="_blank" rel="noopener">Paper<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a href="https://drive.google.com/file/d/1H2vOZue8l820ateTlta_60lle1qUFMWp/view?usp=sharing" target="_blank" rel="noopener">Poster</a>
+                <button type="button" class="bib-btn" aria-expanded="false"><svg aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</button>
+              </div>
+              <div class="bib"><pre>@inproceedings{anand2025style,
   title     = {Learning Self-Supervised Style Representations for Detecting AI-Generated Faces},
   author    = {Anand, Tharun and Manivannan, Sanjeev and S, Siva Sankar and Mitra, Kaushik},
   booktitle = {ICLR 2025 Workshop on GenAI Watermarking (WMARK)},
   year      = {2025}
-}</pre></details>
-    </div>
-  </article>
-                </div>
+}</pre></div>
             </div>
-        </section>
-
-        <!-- Education Page Section -->
-        <section id="education-page" class="page-section">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                <div class="grid md:grid-cols-5 gap-12">
-                    <div class="md:col-span-5">
-                        <h2 class="text-3xl font-bold text-gray-800 mb-8">Education</h2>
-                        <div class="bg-white rounded-xl shadow-md p-6 md:p-8">
-                            <h3 class="text-xl font-bold text-gray-900">New York University</h3>
-                            <p class="text-md font-medium text-gray-700 mt-1">Courant Institute of Mathematical Sciences</p>
-                            <p class="text-md text-gray-600">MS in Computer Science</p>
-                            <div class="flex justify-between items-baseline mt-2"><p class="text-sm font-semibold text-blue-600">2026 - Present</p><p class="text-sm font-bold text-gray-800">CGPA: 4/4</p></div>
-                            <hr class="my-6"/>
-                            <h3 class="text-xl font-bold text-gray-900">Indian Institute of Technology, Madras</h3>
-                            <p class="text-md font-medium text-gray-700 mt-1">Dual Degree </p>
-                            <p class="text-md text-gray-600">BTech in Biological Engineering</p>
-                            <p class="text-md text-gray-600">MTech in Computational Biology</p>
-                            <p class="text-md text-gray-600">Minor in Computer Science - Artificial Intelligence/ Machine Learning</p>
-                            <div class="flex justify-between items-baseline mt-2"><p class="text-sm font-semibold text-blue-600">2021 - 2026</p><p class="text-sm font-bold text-gray-800">CGPA: 8.56/10</p></div>
-                            <hr class="my-6"/>
-                            <div class="mt-4">
-                                <h4 class="text-lg font-bold text-gray-800">DAV Boys Senior Secondary School</h4>
-                                <div class="flex justify-between items-baseline mt-1"><p class="text-sm text-gray-600">Class XII (CBSE) (2021)</p><p class="text-sm font-semibold text-gray-700">98.2%</p></div>
-                                <div class="flex justify-between items-baseline mt-1"><p class="text-sm text-gray-600">Class X (CBSE) (2019)</p><p class="text-sm font-semibold text-gray-700">94.8%</p></div>
-                            </div>
-                        </div>
-                        <div class="mt-12">
-                            <h2 class="text-3xl font-bold text-gray-800 mb-8">Achievements</h2>
-                            <div class="bg-white rounded-xl shadow-md p-6 md:p-8">
-                                <ul class="space-y-3 list-disc list-inside text-gray-600">
-                                    <li><b>Ranked 1st</b> in <b>Accenture Strategy Connect 2024</b> with GenAI strategy to predict misinformation in social media & product reviews among 9600 candidates.</li>
-                                    <li>Contributed and <b>Secured Bronze</b> in the <b>Adobe behavior simulation challenge</b> hosted by <b>Adobe Media & Data Science Research</b> in Inter IIT Tech Meet 12.0.</li>
-                                    <li><b>Secured 3rd</b> in <b>Synaptix Frontier Hackathon 2026</b>, organized by Pathway, for building a pharmacovigilance platform on live data.</li>
-                                    <li>Participated in the <b>Amazon ML challenge</b> and <b>secured Rank 378 among 75000+ participants</b> based on <b>OCR based entity extraction</b> from product images.</li>
-                                    <li><b>Secured 4th place</b> in <b>BlackOut Hackathon 2023</b> (among 300-400 participants on 2 Machine learning problem statements hosted by SRM University)</li>
-                                    <li>
-                                      <b>Golden Badge</b> in 
-                                      <a href="https://www.hackerrank.com/profile/sanjeev_manivan1" 
-                                         target="_blank" 
-                                         rel="noopener noreferrer" 
-                                         class="text-blue-600 hover:underline">
-                                        <b>HackerRank</b>
-                                      </a> 
-                                      and <b>Bronze Badge</b> in 
-                                      <a href="https://www.codechef.com/users/sanjeevm" 
-                                         target="_blank" 
-                                         rel="noopener noreferrer" 
-                                         class="text-blue-600 hover:underline">
-                                        <b>CodeChef</b>
-                                      </a>.
-                                    </li>
-                                    <li><b>Secured 1st Place</b> in <b>National Science Olympiad (NSO)</b> & <b>International Maths Olympiad (IMO)</b> in school.</li>
-                                    <li>Qualified <b>PRMO</b> (Pre-regional Maths Olympiad) <b>Round 1</b>.</li>
-                                    <li><b>Secured 1st place</b> in <b>The Times NIE National Aptitude challenge</b> in school.</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Resume Page Section -->
-        <section id="resume-page" class="page-section">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                <h2 class="text-3xl font-bold text-gray-800 mb-8">Resume</h2>
-                <div class="bg-white rounded-xl shadow-md overflow-hidden p-6 md:p-8">
-                    <div class="flex flex-wrap gap-3">
-                        <a href="SanjeevM_ML_Engineer.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700">Open PDF</a>
-                        <a href="SanjeevM_ML_Engineer.pdf" download class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">Download</a>
-                    </div>
-                    <img src="assets/resume.webp" width="2210" height="2860" loading="lazy" alt="Full resume of Sanjeev M; use Open PDF for the text version" class="w-full h-auto mt-6 border border-gray-200">
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-white mt-12">
-        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center text-gray-500">
-            <p>&copy; 2026 Sanjeev Manivannan</p>
+          </article>
         </div>
-    </footer>
 
-    <!-- JavaScript for page navigation -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const navButtons = document.querySelectorAll('.nav-button');
-            const pageSections = document.querySelectorAll('.page-section');
-            const mobileMenuButton = document.getElementById('mobile-menu-button');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const hamburgerIcon = document.getElementById('hamburger-icon');
-            const closeIcon = document.getElementById('close-icon');
+        <!-- BoardroomAI interactive demo -->
+        <div class="card demo reveal" id="demo">
+          <div class="canvas">
+            <svg id="dag" viewBox="0 0 1000 430" role="group" aria-label="Decision dependency graph. Select a decision to see which specialists are reactivated."></svg>
+          </div>
+          <div class="side">
+            <span class="eyebrow">Interactive · BoardroomAI</span>
+            <h3>Edit a decision. Watch only what depends on it wake up.</h3>
+            <p>Each box is a decision owned by a specialist agent. Click one (or Tab to it and press Enter) to simulate a human edit.</p>
+            <div class="meter">
+              <div class="val" id="dag-val">0<small> / 13 specialists reactivated</small></div>
+              <div class="barwrap"><div class="barfill" id="dag-bar"></div></div>
+              <div class="lbl" id="dag-lbl">versus 13 / 13 for naive full re-deliberation</div>
+            </div>
+            <div class="log" id="dag-log" aria-live="polite"><span class="k">idle</span> · waiting for an edit</div>
+            <p class="fine">An illustrative graph. In the paper, across 600 synthetic interventions, propagation inspected only 14.59% of nodes and matched exhaustive impact computation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            function showPage(pageId) {
-                pageSections.forEach(section => section.classList.remove('active'));
-                const activePage = document.getElementById(pageId + '-page');
-                if (activePage) activePage.classList.add('active');
-                document.querySelectorAll('#header .nav-button').forEach(b => {
-                    if (b.dataset.page === pageId) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
-                });
-                window.scrollTo(0, 0);
-            }
+    <!-- Experience -->
+    <section class="section" id="experience" aria-labelledby="exp-h">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Experience</span>
+          <h2 id="exp-h">Shipping ML, from retrieval to agents.</h2>
+          <p>Five industry roles across RAG, multi-agent systems, multimodal search and generative vision.</p>
+        </div>
 
-            navButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    const pageId = this.dataset.page;
-                    showPage(pageId);
-                    if (mobileMenu.classList.contains('block')) {
-                        mobileMenu.classList.remove('block');
-                        mobileMenu.classList.add('hidden');
-                        hamburgerIcon.classList.remove('hidden');
-                        closeIcon.classList.add('hidden');
-                    }
-                });
-            });
+        <div class="tl-group">
+          <p class="tl-title">Industry</p>
+          <ol class="timeline">
+            <li class="job current reveal">
+              <span class="when">Aug 2025 –<br>Ongoing</span><span class="pin" aria-hidden="true"></span>
+              <div class="card tilt">
+                <div class="hd"><h3>ML Engineer Intern (Part-time)</h3><span class="now-tag"><span class="pulse" aria-hidden="true"></span>CURRENT</span></div>
+                <p class="org">Agentboutique.ai</p>
+                <ul>
+                  <li>Performing research on semantic retrieval and agent optimization for intelligent administrative task automation.</li>
+                  <li>Investigating chunking, indexing (KNN, HNSW), retrievers, and RAG variants to optimize long-context semantic retrieval.</li>
+                  <li>Iteratively refining a production-grade RAG chatbot with enhanced agent routing and response control.</li>
+                </ul>
+                <div class="tags"><span class="chip">RAG</span><span class="chip">HNSW</span><span class="chip">Agent routing</span></div>
+              </div>
+            </li>
+            <li class="job reveal">
+              <span class="when">May 2025 –<br>Jul 2025</span><span class="pin" aria-hidden="true"></span>
+              <div class="card tilt">
+                <div class="hd"><h3>Industrial and Functional AI Decision Analyst</h3></div>
+                <p class="org">Accenture</p>
+                <ul>
+                  <li>Architected an AI-driven platform for personalized portfolio optimization and strategic market intelligence.</li>
+                  <li>Developed a 3-tier asynchronous agentic system featuring validation-based self-healing and autonomous subsystems.</li>
+                  <li>Engineered RAG sub-agents with vector DBs, finance APIs and bandit RL for risk-based recommendations.</li>
+                  <li>Built a full-stack app with Power BI dashboards, live candlesticks, and a thread-specific long-memory chatbot.</li>
+                </ul>
+                <div class="tags"><span class="chip">Multi-agent</span><span class="chip">Bandit RL</span><span class="chip">Vector DBs</span><span class="chip">Power BI</span></div>
+              </div>
+            </li>
+            <li class="job reveal">
+              <span class="when">Dec 2024 –<br>Jan 2025</span><span class="pin" aria-hidden="true"></span>
+              <div class="card tilt">
+                <div class="hd"><h3>ML Intern</h3></div>
+                <p class="org">Techconative.ai</p>
+                <ul>
+                  <li>Developed semantic search for text, image and video embeddings using Chroma, Elasticsearch, and OpenSearch vector DBs.</li>
+                  <li>Benchmarked Hugging Face and Transformers.js models; fine-tuned CLIP via contrastive learning for multimodal alignment.</li>
+                  <li>Built FastAPI pipelines for parallel inference and architected a hierarchical agentic chatbot with Google Chat API integration.</li>
+                </ul>
+                <div class="tags"><span class="chip">CLIP</span><span class="chip">Contrastive learning</span><span class="chip">OpenSearch</span><span class="chip">FastAPI</span></div>
+              </div>
+            </li>
+            <li class="job reveal">
+              <span class="when">Dec 2023 –<br>Jan 2024</span><span class="pin" aria-hidden="true"></span>
+              <div class="card tilt">
+                <div class="hd"><h3>AI Intern</h3></div>
+                <p class="org">Ubud Technologies</p>
+                <ul>
+                  <li>Implemented image segmentation with background removal, and a plug-and-play diffusion model to design virtual fitting rooms.</li>
+                  <li>Worked with Generative Adversarial Networks (GANs), Stable Diffusion, ControlNet (pose estimation) and LoRA.</li>
+                </ul>
+                <div class="tags"><span class="chip">Diffusion</span><span class="chip">ControlNet</span><span class="chip">LoRA</span></div>
+              </div>
+            </li>
+            <li class="job reveal">
+              <span class="when">May 2023 –<br>Jul 2023</span><span class="pin" aria-hidden="true"></span>
+              <div class="card tilt">
+                <div class="hd"><h3>AI Software Intern</h3></div>
+                <p class="org">HEYDAW Technologies</p>
+                <ul>
+                  <li>Automated data workflows using GPT-3.5-turbo and fine-tuned GPT-4, enabling speech-prompt collaboration in Reaper Ops.</li>
+                  <li>Authored 200+ tailored Python functions and optimized GPT-2 tokenization for scalable NLP and decision-making pipelines.</li>
+                </ul>
+                <div class="tags"><span class="chip">LLM fine-tuning</span><span class="chip">Speech</span><span class="chip">Automation</span></div>
+              </div>
+            </li>
+          </ol>
+        </div>
 
-            mobileMenuButton.addEventListener('click', function() {
-                const isMenuOpen = mobileMenu.classList.toggle('hidden');
-                mobileMenu.classList.toggle('block', !isMenuOpen);
-                hamburgerIcon.classList.toggle('hidden', !isMenuOpen);
-                closeIcon.classList.toggle('hidden', isMenuOpen);
-            });
+        <div class="tl-group">
+          <p class="tl-title">Research &amp; clubs · IIT Madras</p>
+          <ol class="timeline">
+            <li class="job reveal">
+              <span class="when">May 2023 –<br>Mar 2024</span><span class="pin" aria-hidden="true"></span>
+              <div class="card tilt">
+                <div class="hd"><h3>DeepFake Detection</h3></div>
+                <p class="org">CFI AI Club · Project Member</p>
+                <ul>
+                  <li>Developed a DeepFake detection model using CrossViT, reaching 94.8% accuracy on the DFDC dataset.</li>
+                  <li>Built a diffusion-based video generator, keyframe extraction, SeqFake detection and object-lane detection for video.</li>
+                  <li>Developed a multimodal DeepFake detector that combines audio with frame-wise comparison to identify fake videos.</li>
+                </ul>
+                <div class="links-row">
+                  <a class="lnk" href="https://github.com/SanjeevM2004/KeyframeExtraction" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-github"/></svg>Keyframe Extraction</a>
+                  <a class="lnk" href="https://github.com/SanjeevM2004/ImageDetection" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-github"/></svg>Object-Lane Detection</a>
+                </div>
+              </div>
+            </li>
+            <li class="job reveal">
+              <span class="when">May 2023 –<br>Mar 2024</span><span class="pin" aria-hidden="true"></span>
+              <div class="card tilt">
+                <div class="hd"><h3>Adobe Behaviour Simulation Challenge</h3><span class="badge">Bronze</span></div>
+                <p class="org">Inter IIT Tech Meet 12.0 · AI Contingent Member</p>
+                <ul>
+                  <li>Secured top spots in Kaggle hackathons for contingent selection (key-point detection, doodle detection). <a href="https://www.kaggle.com/sanjeevmbe21b034" target="_blank" rel="noopener noreferrer">Kaggle profile</a></li>
+                  <li>Built a BERTweet classifier and a multimodal LLM pipeline (Flan-T5, Falcon); achieved RMSE 4397 with RoBERTa + ViT.</li>
+                </ul>
+              </div>
+            </li>
+            <li class="job reveal">
+              <span class="when">Aug 2022 –<br>Mar 2023</span><span class="pin" aria-hidden="true"></span>
+              <div class="card tilt">
+                <div class="hd"><h3>Blockchain &amp; Full Stack Development</h3></div>
+                <p class="org">CFI WebOps &amp; Blockchain Club · Project Member</p>
+                <ul>
+                  <li>Implemented Solidity contracts for crowdfunding; used crypto wallets (MetaMask) for raw-material transactions in our app.</li>
+                  <li>Built React.js applications, including a movie browser using The Movie Database API.</li>
+                </ul>
+                <div class="links-row">
+                  <a class="lnk" href="https://github.com/SanjeevM2004/Moviebrowser.git" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-github"/></svg>Movie Browser</a>
+                  <a class="lnk" href="https://github.com/MaqureTeamProject/MaqureProject.git" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-github"/></svg>The DApp</a>
+                  <a class="lnk" href="https://github.com/SanjeevM2004/Blockchain_crowdfunding.git" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-github"/></svg>Crowdfunding</a>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
 
-            showPage('home');
-        });
-    </script>
+    <!-- Projects -->
+    <section class="section" id="projects" aria-labelledby="proj-h">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Projects</span>
+          <h2 id="proj-h">Built to learn, then built to work.</h2>
+          <p>Course projects, hackathons and side builds, each with its code.</p>
+        </div>
+        <div class="filters" id="proj-filters" role="group" aria-label="Project filter">
+          <span>Filter</span>
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="ml" aria-pressed="false">ML &amp; RL</button>
+          <button type="button" data-filter="vision" aria-pressed="false">Vision</button>
+          <button type="button" data-filter="agents" aria-pressed="false">LLMs &amp; agents</button>
+          <button type="button" data-filter="bio" aria-pressed="false">Bio</button>
+          <button type="button" data-filter="eng" aria-pressed="false">Engineering</button>
+        </div>
+        <div class="projects" id="project-grid">
+          <article class="card tilt proj reveal" data-tags="agents">
+            <span class="badge">3rd place</span>
+            <p class="ctx">Synaptix Frontier Hackathon 2026</p>
+            <h3>AI Healthcare Intelligence &amp; Pharmacovigilance Platform</h3>
+            <p>Medical query resolution, regulatory drug data and Graphiti knowledge graphs, with simulated social-signal monitoring for pharmacovigilance risk detection and dashboard analytics.</p>
+            <div class="tags"><span class="chip">Graphiti</span><span class="chip">Knowledge graphs</span><span class="chip">Live data</span></div>
+            <div class="links-row"><a class="lnk" href="https://github.com/SanjeevM2004/Healthcare_Advisor_App" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-github"/></svg>Code</a></div>
+          </article>
+          <article class="card tilt proj reveal" style="--d:.05s" data-tags="ml">
+            <p class="ctx">Multi-Armed Bandits · CS6046</p>
+            <h3>Multi-Armed Bandits with Abstention</h3>
+            <p>Reproduced and simulated fixed-regret and fixed-reward abstention-aware bandit algorithms, with benchmarking.</p>
+            <div class="tags"><span class="chip">Bandits</span><span class="chip">Regret analysis</span></div>
+            <div class="links-row"><a class="lnk" href="https://github.com/SanjeevM2004/Multi_Armed_Bandits_with_Abstention.git" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-github"/></svg>Code</a><a class="lnk" href="https://github.com/SanjeevM2004/Multi_Armed_Bandits_with_Abstention/blob/main/MABwAbstention.pdf" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-doc"/></svg>Report</a></div>
+          </article>
+          <article class="card tilt proj reveal" style="--d:.1s" data-tags="vision">
+            <p class="ctx">Optimization Methods in CV · CS6777</p>
+            <h3>Image Restoration with SwinIR</h3>
+            <p>Modified the SwinIR architecture for image restoration tasks, reaching PSNR 15.86 and SSIM 0.28 on a combined dataset.</p>
+            <div class="tags"><span class="chip">Transformers</span><span class="chip">Restoration</span></div>
+            <div class="links-row"><a class="lnk" href="https://github.com/SanjeevM2004/Image_restoration/tree/main" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-github"/></svg>Code</a><a class="lnk" href="https://github.com/SanjeevM2004/Image_restoration/blob/main/report/CS6777_SANJEEV_M_BE21B034_TPA_REPORT%20(1).pdf" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-doc"/></svg>Report</a></div>
+          </article>
+          <article class="card tilt proj reveal" data-tags="agents ml">
+            <p class="ctx">Natural Language Processing · CS6370</p>
+            <h3>Bridging Lexical and Semantic Gaps in IR</h3>
+            <p>Explored lexical and semantic retrieval models on the Cranfield dataset and benchmarked them across metrics.</p>
+            <div class="tags"><span class="chip">Information retrieval</span><span class="chip">Embeddings</span></div>
+            <div class="links-row"><a class="lnk" href="https://github.com/Jaanav-Mathavan/NLP.git" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-github"/></svg>Code</a><a class="lnk" href="https://github.com/Jaanav-Mathavan/NLP/blob/main/NLP_Project_Report.pdf" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-doc"/></svg>Report</a></div>
+          </article>
+          <article class="card tilt proj reveal" style="--d:.05s" data-tags="bio ml">
+            <p class="ctx">Analytical Interpretation of Biological Data · BT3041</p>
+            <h3>AMP vs Non-AMP Sequence Prediction</h3>
+            <p>Built a 61K-sequence antimicrobial peptide dataset from UniProt and APD, extracted ProPy descriptors and trained models with r² up to 0.9. Dockerized, with a Streamlit predictor.</p>
+            <div class="tags"><span class="chip">Bioinformatics</span><span class="chip">Docker</span><span class="chip">Streamlit</span></div>
+            <div class="links-row"><a class="lnk" href="https://github.com/BT3041-TP-Report-Team-7/BT3041-TPA-AMP.git" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-github"/></svg>Code</a><a class="lnk" href="https://github.com/BT3041-TP-Report-Team-7/BT3041-TPA-AMP/blob/main/report/BT3041_Group7_Report.pdf" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-doc"/></svg>Report</a></div>
+          </article>
+          <article class="card tilt proj reveal" style="--d:.1s" data-tags="vision">
+            <p class="ctx">Video Processing</p>
+            <h3>Keyframe Extraction</h3>
+            <p>A video processing tool that extracts keyframes with scene-change detection and histogram analysis.</p>
+            <div class="tags"><span class="chip">Scene detection</span><span class="chip">Histograms</span></div>
+            <div class="links-row"><a class="lnk" href="https://github.com/SanjeevM2004/KeyframeExtraction" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-github"/></svg>Code</a></div>
+          </article>
+          <article class="card tilt proj reveal" data-tags="ml">
+            <p class="ctx">Music Personalization</p>
+            <h3>Spotify Recommendation System</h3>
+            <p>A recommender built on Spotify track features and collaborative filtering for personalized playlists.</p>
+            <div class="tags"><span class="chip">RecSys</span><span class="chip">Collaborative filtering</span></div>
+            <div class="links-row"><a class="lnk" href="https://github.com/SanjeevM2004/Spotify_recommendation" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-github"/></svg>Code</a></div>
+          </article>
+          <article class="card tilt proj reveal" style="--d:.05s" data-tags="ml">
+            <p class="ctx">Content-Based Filtering</p>
+            <h3>Movie Recommender</h3>
+            <p>A content-based recommendation engine using movie metadata features and similarity scoring.</p>
+            <div class="tags"><span class="chip">RecSys</span><span class="chip">Similarity search</span></div>
+            <div class="links-row"><a class="lnk" href="https://github.com/SanjeevM2004/Movie_recommender" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-github"/></svg>Code</a></div>
+          </article>
+          <article class="card tilt proj reveal" style="--d:.1s" data-tags="eng">
+            <p class="ctx">DSA in Biology · BT3051</p>
+            <h3>Data Structures &amp; Problem Solving</h3>
+            <p>Two-player Tic Tac Toe, Snake and Sudoku; 200+ LeetCode problems and the programming club summer camp.</p>
+            <div class="links-row"><a class="lnk" href="https://github.com/SanjeevM2004/DSA_projects/tree/main/TicTacToe" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-github"/></svg>Tic Tac Toe</a><a class="lnk" href="https://github.com/SanjeevM2004/DSA_projects/tree/main/Snakegame" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-github"/></svg>Snake</a><a class="lnk" href="https://github.com/SanjeevM2004/DSA_projects/tree/main/Sudoku" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-github"/></svg>Sudoku</a></div>
+          </article>
+          <article class="card tilt proj reveal" data-tags="eng">
+            <p class="ctx">Web Application</p>
+            <h3>Movie Browser</h3>
+            <p>A React.js app on The Movie Database API to search, browse and view detailed movie information.</p>
+            <div class="tags"><span class="chip">React</span><span class="chip">REST APIs</span></div>
+            <div class="links-row"><a class="lnk" href="https://github.com/SanjeevM2004/Moviebrowser" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-github"/></svg>Code</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-    <!-- Publication figures: zoom and MP-MNCA epoch player -->
-    <dialog id="lightbox" aria-label="Figure"><button type="button">Close</button><img alt=""></dialog>
-    <script>
-const box = document.getElementById('lightbox'), big = box.querySelector('img');
-document.querySelectorAll('.zoom').forEach(b => b.addEventListener('click', () => {
-  const i = b.querySelector('img'); big.src = i.src; big.alt = i.alt; box.showModal();
-}));
-box.addEventListener('click', e => { if (e.target !== big) box.close(); });
+    <!-- Education & honors -->
+    <section class="section" id="education" aria-labelledby="edu-h">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Education &amp; honors</span>
+          <h2 id="edu-h">Trained in biology, mathematics and computation.</h2>
+        </div>
+        <div class="edu-grid">
+          <div>
+            <article class="card tilt school reveal">
+              <span class="crest nyu" aria-hidden="true">NYU</span>
+              <div>
+                <h3>New York University</h3>
+                <p class="sub">Courant Institute of Mathematical Sciences · 2026 – Present</p>
+                <ul><li>MS in Computer Science</li></ul>
+              </div>
+              <p class="gpa"><b>4.0</b><span>CGPA / 4</span></p>
+            </article>
+            <article class="card tilt school reveal" style="--d:.05s">
+              <span class="crest iitm" aria-hidden="true">IITM</span>
+              <div>
+                <h3>Indian Institute of Technology Madras</h3>
+                <p class="sub">Dual Degree · 2021 – 2026</p>
+                <ul>
+                  <li>BTech in Biological Engineering</li>
+                  <li>MTech in Computational Biology</li>
+                  <li>Minor in Computer Science: AI and ML</li>
+                </ul>
+              </div>
+              <p class="gpa"><b>8.56</b><span>CGPA / 10</span></p>
+            </article>
+            <article class="card tilt school reveal" style="--d:.1s">
+              <span class="crest dav" aria-hidden="true">DAV</span>
+              <div>
+                <h3>DAV Boys Senior Secondary School</h3>
+                <p class="sub">CBSE</p>
+                <ul>
+                  <li>Class XII (2021): 98.2%</li>
+                  <li>Class X (2019): 94.8%</li>
+                </ul>
+              </div>
+              <p class="gpa"><b>98.2%</b><span>Class XII</span></p>
+            </article>
+          </div>
+          <div class="card honors reveal" style="--d:.08s">
+            <div class="honor"><span class="rank gold">#1</span><p><b>Accenture Strategy Connect 2024</b>: ranked first of 9,600 candidates with a GenAI strategy to predict misinformation in social media and product reviews.</p></div>
+            <div class="honor"><span class="rank gold">Bronze</span><p><b>Adobe Behaviour Simulation Challenge</b>, hosted by Adobe Media &amp; Data Science Research at Inter IIT Tech Meet 12.0.</p></div>
+            <div class="honor"><span class="rank">3rd</span><p><b>Synaptix Frontier Hackathon 2026</b>, organized by Pathway, for a pharmacovigilance platform on live data.</p></div>
+            <div class="honor"><span class="rank">378</span><p><b>Amazon ML Challenge</b>: rank 378 among 75,000+ participants, on OCR-based entity extraction from product images.</p></div>
+            <div class="honor"><span class="rank">4th</span><p><b>BlackOut Hackathon 2023</b> at SRM University, among 300–400 participants on two machine learning problem statements.</p></div>
+            <div class="honor"><span class="rank">Gold</span><p>Gold badge on <a href="https://www.hackerrank.com/profile/sanjeev_manivan1" target="_blank" rel="noopener noreferrer">HackerRank</a> and bronze badge on <a href="https://www.codechef.com/users/sanjeevm" target="_blank" rel="noopener noreferrer">CodeChef</a>.</p></div>
+            <div class="honor"><span class="rank">1st</span><p>First place in the <b>National Science Olympiad</b> and <b>International Maths Olympiad</b> in school; first in <b>The Times NIE National Aptitude Challenge</b> in school; qualified <b>PRMO</b> Round 1.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-const player = document.getElementById('player'), frames = [...player.querySelectorAll('.frames img')];
-const ctl = player.querySelector('.ctl'), play = ctl.querySelector('.play');
-let cur = 0, timer = null;
-const btns = frames.map((f, i) => {
-  const b = document.createElement('button');
-  b.type = 'button'; b.textContent = 'Epoch ' + f.dataset.e;
-  b.addEventListener('click', () => { stop(); show(i); });
-  ctl.append(b); return b;
-});
-function show(i) {
-  cur = i;
-  frames.forEach((f, j) => f.classList.toggle('on', j === i));
-  btns.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
-}
-function stop() { clearInterval(timer); timer = null; play.textContent = 'Play'; }
-function start() { timer = setInterval(() => show((cur + 1) % frames.length), 1400); play.textContent = 'Pause'; }
-play.addEventListener('click', () => timer ? stop() : start());
-show(0);
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) start();
-    </script>
+    <!-- Skills -->
+    <section class="section" id="skills" aria-labelledby="skills-h">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Toolkit</span>
+          <h2 id="skills-h">Skills</h2>
+          <p>Highlighted groups are where the research lives.</p>
+        </div>
+        <dl class="skills reveal">
+          <div class="skill key"><dt>Representation learning</dt><dd>Self-supervised and contrastive learning, BYOL, masked representation learning, metric learning, multimodal learning, geometric deep learning, Riemannian geometry (SPD manifolds)</dd></div>
+          <div class="skill key"><dt>RL and world models</dt><dd>MDPs, actor-critic methods, JEPA, TD-MPC2, temporal straightening</dd></div>
+          <div class="skill key"><dt>Agents</dt><dd>LangChain, LangGraph, MCP, multi-agent orchestration, persistent memory, human in the loop, LLM-as-a-judge</dd></div>
+          <div class="skill key"><dt>LLM inference</dt><dd>vLLM, Ollama, quantization, speculative decoding, KV and prefix caching, continuous batching, PagedAttention, latency profiling</dd></div>
+          <div class="skill"><dt>Generative AI</dt><dd>Transformers, diffusion models, VLMs, CLIP, ControlNet, LoRA and PEFT, autoregressive generation</dd></div>
+          <div class="skill"><dt>Retrieval and knowledge</dt><dd>RAG, knowledge graphs, Graphiti, hybrid search, reranking, ChromaDB, Elasticsearch, OpenSearch</dd></div>
+          <div class="skill"><dt>ML frameworks</dt><dd>PyTorch, TensorFlow, JAX, scikit-learn, NumPy, pandas</dd></div>
+          <div class="skill"><dt>Languages</dt><dd>Python, C++, Java, JavaScript, SQL, MATLAB, Racket</dd></div>
+          <div class="skill"><dt>Computer vision</dt><dd>Object detection, image segmentation, video understanding, 3D reconstruction, multiview geometry, depth estimation, point clouds</dd></div>
+          <div class="skill"><dt>CS foundations</dt><dd>Data structures and algorithms, graph algorithms, OOP, operating systems, concurrent and distributed programming, asynchronous programming</dd></div>
+          <div class="skill"><dt>Speech</dt><dd>Automatic speech recognition, text-to-speech, Whisper</dd></div>
+          <div class="skill"><dt>Data engineering</dt><dd>Apache Spark, PySpark, Spark SQL, Hadoop, ELT, Power BI</dd></div>
+          <div class="skill"><dt>Cloud and MLOps</dt><dd>AWS (EC2, SageMaker, Bedrock), GCP, Docker, Kubernetes, FastAPI, REST/GraphQL APIs, Linux, Git</dd></div>
+          <div class="skill"><dt>HPC</dt><dd>GPU computing, Slurm</dd></div>
+          <div class="skill"><dt>Databases</dt><dd>PostgreSQL, MySQL, MongoDB, SQLite, Redis</dd></div>
+          <div class="skill"><dt>Statistics</dt><dd>Hypothesis testing, experimental design, biostatistics, time-series forecasting, dimensionality reduction (PCA, LDA)</dd></div>
+          <div class="skill"><dt>Applied domains</dt><dd>Bioinformatics, brain-computer interfaces, portfolio optimization, risk modeling (VaR, CVaR), personalized recommendations</dd></div>
+        </dl>
+      </div>
+    </section>
 
+    <!-- Resume -->
+    <section class="section" id="resume" aria-labelledby="resume-h">
+      <div class="wrap">
+        <div class="card resume reveal">
+          <button class="thumb" type="button" data-zoom data-src="assets/resume.webp" aria-label="Preview the full resume">
+            <img src="assets/resume.webp" width="2210" height="2860" loading="lazy" alt="Full resume of Sanjeev M; use Open PDF for the text version">
+          </button>
+          <div>
+            <span class="eyebrow">Resume</span>
+            <h3 id="resume-h" style="margin-top:.6rem">Everything above, on one page.</h3>
+            <p>The PDF version for recruiters and committees: research, industry experience, projects and skills.</p>
+            <div class="cta">
+              <a class="btn primary" href="SanjeevM_ML_Engineer.pdf" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-doc"/></svg>Open PDF</a>
+              <a class="btn" href="SanjeevM_ML_Engineer.pdf" download><svg aria-hidden="true"><use href="#i-down"/></svg>Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Contact -->
+  <footer class="contact" id="contact">
+    <div class="wrap">
+      <span class="eyebrow reveal">Contact</span>
+      <h2 class="reveal" style="margin-top:1rem">Let’s build something ambitious. <span>Research, internships, collaborations.</span></h2>
+      <div class="cta reveal">
+        <a class="btn primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sanjeev.manivannan@gmail.com" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email me</a>
+        <button class="btn" type="button" id="copy-email" data-email="sanjeev.manivannan@gmail.com">Copy address</button>
+        <a class="btn" href="http://www.linkedin.com/in/sanjeevmtechprophecy" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+        <a class="btn" href="https://github.com/SanjeevM2004" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+      </div>
+      <div class="foot">
+        <p>&copy; 2026 Sanjeev Manivannan</p>
+        <p>Press <kbd>Ctrl</kbd> <kbd>K</kbd> to jump anywhere</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <dialog id="lightbox" aria-label="Figure">
+    <div class="lb"><button class="close" type="button">Close</button><img alt=""><p class="cap"></p></div>
+  </dialog>
+
+  <!-- Command palette -->
+  <dialog id="palette" aria-label="Jump to">
+    <div class="q"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="text" placeholder="Jump to a section, paper or link…" aria-label="Search" aria-controls="pal-list" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+    <ul id="pal-list" role="listbox"></ul>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/site.js" defer></script>
 </body>
 </html>
