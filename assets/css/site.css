@@ -332,10 +332,8 @@ ul, ol { padding: 0; list-style: none; }
 .edu-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
 .school { padding: 1.5rem; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 1rem; align-items: start; }
 .school + .school { margin-top: 1rem; }
-.crest { width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; font: 800 .9rem var(--mono); color: #fff; }
-.crest.nyu { background: #57068c; }
-.crest.iitm { background: #8a1a14; }
-.crest.dav { background: #2f4f6f; }
+.crest { width: 52px; height: 52px; border-radius: 12px; object-fit: contain; background: #fff; border: 1px solid var(--line); }
+.crest.iitm, .crest.dav { padding: 4px; }
 .school h3 { font-size: 1.08rem; line-height: 1.35; }
 .school .sub { font-size: .9rem; color: var(--muted); }
 .school ul { margin-top: .5rem; display: grid; gap: .15rem; font-size: .93rem; color: var(--text-2); }
@@ -343,7 +341,7 @@ ul, ol { padding: 0; list-style: none; }
 .school .gpa b { display: block; font-size: 1.35rem; line-height: 1.1; font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .school .gpa span { font: .72rem var(--mono); color: var(--muted); white-space: nowrap; }
 .honors { padding: .5rem 1.5rem; }
-.honor { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.honor { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }
 .honor:last-child { border-bottom: 0; }
 .honor .rank { font-size: 1.3rem; font-weight: 750; letter-spacing: -.02em; color: var(--text); font-variant-numeric: tabular-nums; }
 .honor .rank.gold { color: var(--accent-3); }
@@ -447,9 +445,9 @@ ul, ol { padding: 0; list-style: none; }
   .projects { grid-template-columns: 1fr; }
   .skill { grid-template-columns: 1fr; gap: .5rem; }
   .school { grid-template-columns: 44px minmax(0, 1fr); }
-  .crest { width: 44px; height: 44px; font-size: .78rem; }
+  .crest { width: 44px; height: 44px; }
   .school .gpa { grid-column: 2; text-align: left; }
-  .honor { grid-template-columns: 62px minmax(0, 1fr); }
+  .honor { grid-template-columns: 82px minmax(0, 1fr); }
   .pk-hint { display: none; }
   .stage-hint { display: none; }
   .player .cols { font-size: .55rem; }
